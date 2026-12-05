@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:53:51+00:00",
+ "updated": "2026-12-05T21:11:53+00:00",
  "powerball": {
   "special_label": "Powerball",
   "white_max": 69,
@@ -172,53 +172,53 @@
   "picks": [
    {
     "whites": [
-     3,
-     28,
-     31,
+     7,
+     16,
      45,
-     56
-    ],
-    "special": 25
-   },
-   {
-    "whites": [
-     8,
-     24,
-     26,
-     65,
-     66
-    ],
-    "special": 10
-   },
-   {
-    "whites": [
-     14,
-     34,
-     46,
-     66,
-     69
-    ],
-    "special": 10
-   },
-   {
-    "whites": [
-     35,
-     36,
-     37,
      52,
      53
     ],
-    "special": 13
+    "special": 14
    },
    {
     "whites": [
-     1,
      13,
-     17,
-     37,
-     64
+     30,
+     33,
+     36,
+     52
     ],
-    "special": 23
+    "special": 12
+   },
+   {
+    "whites": [
+     20,
+     34,
+     36,
+     37,
+     46
+    ],
+    "special": 11
+   },
+   {
+    "whites": [
+     6,
+     22,
+     39,
+     44,
+     56
+    ],
+    "special": 21
+   },
+   {
+    "whites": [
+     17,
+     23,
+     35,
+     57,
+     65
+    ],
+    "special": 4
    }
   ],
   "frame": {
@@ -1456,53 +1456,53 @@
    "tickets": [
     {
      "whites": [
+      13,
+      20,
+      26,
+      27,
+      46
+     ],
+     "special": 15
+    },
+    {
+     "whites": [
+      3,
+      16,
+      23,
+      28,
+      34
+     ],
+     "special": 14
+    },
+    {
+     "whites": [
+      5,
       14,
-      33,
-      45,
-      55,
-      69
+      15,
+      27,
+      38
      ],
-     "special": 16
+     "special": 25
     },
     {
      "whites": [
-      8,
-      19,
-      22,
-      44,
-      60
+      7,
+      31,
+      40,
+      49,
+      50
      ],
-     "special": 18
+     "special": 5
     },
     {
      "whites": [
-      35,
-      37,
-      41,
-      46,
-      57
-     ],
-     "special": 20
-    },
-    {
-     "whites": [
-      25,
-      34,
-      38,
-      58,
-      69
-     ],
-     "special": 22
-    },
-    {
-     "whites": [
-      25,
-      55,
+      20,
+      30,
+      40,
       56,
-      57,
-      65
+      63
      ],
-     "special": 21
+     "special": 8
     }
    ],
    "sims": 2000
@@ -1945,58 +1945,58 @@
    "tickets": [
     {
      "whites": [
-      14,
-      34,
-      42,
-      64,
-      65
+      5,
+      38,
+      49,
+      51,
+      68
      ],
-     "special": 4,
-     "crowd": 0.747
-    },
-    {
-     "whites": [
-      32,
-      41,
-      45,
-      48,
-      55
-     ],
-     "special": 22,
-     "crowd": 0.673
-    },
-    {
-     "whites": [
-      17,
-      53,
-      54,
-      58,
-      63
-     ],
-     "special": 10,
-     "crowd": 0.761
-    },
-    {
-     "whites": [
-      31,
-      35,
-      39,
-      50,
-      61
-     ],
-     "special": 3,
-     "crowd": 0.76
+     "special": 25,
+     "crowd": 0.731
     },
     {
      "whites": [
       37,
-      38,
-      47,
+      53,
+      56,
       60,
-      62
+      61
      ],
-     "special": 25,
-     "crowd": 0.659
+     "special": 19,
+     "crowd": 0.595
+    },
+    {
+     "whites": [
+      36,
+      45,
+      52,
+      59,
+      67
+     ],
+     "special": 21,
+     "crowd": 0.674
+    },
+    {
+     "whites": [
+      15,
+      33,
+      57,
+      58,
+      64
+     ],
+     "special": 22,
+     "crowd": 0.721
+    },
+    {
+     "whites": [
+      32,
+      43,
+      48,
+      63,
+      65
+     ],
+     "special": 3,
+     "crowd": 0.622
     }
    ],
    "gate": {
@@ -2036,7 +2036,7 @@
    },
    "compare": {
     "recommended": {
-     "any_prize": 0.2006,
+     "any_prize": 0.199,
      "distinct_whites": 25,
      "distinct_specials": 5
     },
@@ -2050,7 +2050,7 @@
     "white_used": true,
     "special_used": true,
     "disjoint": true,
-    "crowd_mean": 0.72
+    "crowd_mean": 0.669
    }
   },
   "last_result": {
@@ -10690,53 +10690,53 @@
   "picks": [
    {
     "whites": [
-     2,
+     21,
+     22,
+     26,
+     32,
+     39
+    ],
+    "special": 25
+   },
+   {
+    "whites": [
      7,
-     12,
-     40,
+     29,
+     30,
+     33,
      43
     ],
-    "special": 13
+    "special": 10
    },
    {
     "whites": [
-     1,
-     7,
-     25,
-     34,
-     35
+     9,
+     10,
+     15,
+     36,
+     39
     ],
-    "special": 7
+    "special": 24
    },
    {
     "whites": [
-     18,
-     22,
-     23,
-     43,
-     47
+     6,
+     10,
+     19,
+     24,
+     42
     ],
     "special": 23
    },
    {
     "whites": [
-     12,
-     19,
-     22,
-     31,
-     40
-    ],
-    "special": 6
-   },
-   {
-    "whites": [
      5,
-     25,
-     36,
+     12,
+     35,
      42,
-     44
+     45
     ],
-    "special": 16
+    "special": 20
    }
   ],
   "frame": {
@@ -11723,52 +11723,52 @@
     {
      "whites": [
       3,
-      14,
+      19,
+      30,
       34,
-      39,
-      43
+      37
      ],
-     "special": 23
+     "special": 11
     },
     {
      "whites": [
-      3,
-      16,
-      22,
-      45,
+      25,
+      26,
+      31,
+      44,
       46
      ],
-     "special": 8
+     "special": 16
     },
     {
      "whites": [
-      9,
-      12,
-      23,
       25,
-      40
-     ],
-     "special": 14
-    },
-    {
-     "whites": [
-      2,
-      17,
-      18,
-      26,
-      37
+      34,
+      38,
+      39,
+      46
      ],
      "special": 12
     },
     {
      "whites": [
-      2,
-      26,
-      32,
-      34,
-      47
+      5,
+      9,
+      12,
+      17,
+      40
      ],
-     "special": 7
+     "special": 2
+    },
+    {
+     "whites": [
+      10,
+      12,
+      18,
+      24,
+      34
+     ],
+     "special": 3
     }
    ],
    "sims": 2000
@@ -11981,58 +11981,58 @@
    "tickets": [
     {
      "whites": [
+      14,
       22,
-      24,
-      30,
-      37,
-      40
+      31,
+      34,
+      46
      ],
-     "special": 1,
-     "crowd": 0.814
-    },
-    {
-     "whites": [
-      18,
-      21,
-      32,
-      35,
-      42
-     ],
-     "special": 16,
-     "crowd": 0.787
+     "special": 24,
+     "crowd": 0.764
     },
     {
      "whites": [
       13,
-      29,
+      17,
       36,
-      39,
-      44
+      38,
+      43
      ],
-     "special": 24,
-     "crowd": 0.773
+     "special": 25,
+     "crowd": 0.8
     },
     {
      "whites": [
       20,
-      23,
-      34,
-      38,
+      33,
+      41,
+      42,
       45
      ],
-     "special": 21,
-     "crowd": 0.759
+     "special": 16,
+     "crowd": 0.75
     },
     {
      "whites": [
-      15,
-      31,
-      41,
-      43,
+      23,
+      24,
+      37,
+      40,
       47
      ],
+     "special": 21,
+     "crowd": 0.773
+    },
+    {
+     "whites": [
+      26,
+      32,
+      35,
+      39,
+      44
+     ],
      "special": 19,
-     "crowd": 0.768
+     "crowd": 0.787
     }
    ],
    "pixels": {
@@ -12043,7 +12043,7 @@
    },
    "compare": {
     "recommended": {
-     "any_prize": 0.2091,
+     "any_prize": 0.2092,
      "distinct_whites": 25,
      "distinct_specials": 5
     }
@@ -12052,7 +12052,7 @@
     "white_used": true,
     "special_used": true,
     "disjoint": true,
-    "crowd_mean": 0.78
+    "crowd_mean": 0.775
    }
   },
   "order_note": "CA Lottery publishes SuperLotto numbers sorted; drawn order is not available from any official feed.",
