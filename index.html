@@ -1132,6 +1132,81 @@ function wireCluster(){
 
 /* ---------------- boot ---------------- */
 
+// ---- Returns by game: one sortable table, rebuilt from data.json on every refresh ----
+const RET_GAMES = [
+  {key:"powerball",    name:"Powerball",       color:"var(--pb)",  days:[1,3,6], time:"7:59 PM"},
+  {key:"megamillions", name:"Mega Millions",   color:"var(--mm)",  days:[2,5],   time:"8:00 PM"},
+  {key:"superlotto",   name:"SuperLotto Plus", color:"var(--slp)", days:[3,6],   time:"7:57 PM"},
+  {key:"fantasy5",     name:"Fantasy 5",       color:"var(--f5)",  days:[0,1,2,3,4,5,6], time:"6:30 PM"},
+];
+let RET_ROWS = [], RET_SORT = {k:"cents", dir:-1};
+function nextDrawPT(days, time){
+  // today's date and clock in California, then step forward to the next draw day
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",
+    year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false})
+    .formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const [h,m] = time.replace(/ (AM|PM)/,"").split(":").map(Number), H = (time.endsWith("PM") && h<12 ? h+12 : h);
+  const base = new Date(Date.UTC(+p.year, +p.month-1, +p.day));
+  const dow = base.getUTCDay(), now = (+p.hour%24)*60 + +p.minute;
+  for(let i=0;i<8;i++){
+    const wd = (dow+i)%7;
+    if(days.includes(wd) && (i>0 || now < H*60+m)){
+      const dt = new Date(base.getTime() + i*864e5);
+      return {t: dt.getTime() + (H*60+m)*6e4,
+              label: (i===0 ? "Today" : i===1 ? "Tomorrow" : dt.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})) + " " + time};
+    }
+  }
+  return {t:0,label:"—"};
+}
+function returnsRows(d){
+  return RET_GAMES.filter(G => d[G.key] && d[G.key].recommended && d[G.key].recommended.value
+                                 && d[G.key].recommended.value.available).map(G => {
+    const V = d[G.key].recommended.value, nd = nextDrawPT(G.days, G.time);
+    return {G, V, next:nd.t, nextLabel:nd.label, price:V.price,
+            prize: V.plain ? V.top_prize : V.jackpot_next, cash: V.plain ? V.top_prize : V.cash_next,
+            cents: V.set_per_dollar ?? V.avg_per_dollar, pct: V.percentile, good: !!V.good_draw};
+  });
+}
+function returnsTable(){
+  const ord = n => n + ([11,12,13].includes(n%100) ? "th" : ({1:"st",2:"nd",3:"rd"}[n%10] || "th"));
+  const money = x => x >= 1e6 ? "$" + (x/1e6).toFixed(0) + "M" : "$" + Math.round(x).toLocaleString();
+  const {k, dir} = RET_SORT;
+  const rows = [...RET_ROWS].sort((a,b) => k==="name" ? dir*a.G.name.localeCompare(b.G.name) : dir*((a[k]??0)-(b[k]??0)));
+  const best = Math.max(...RET_ROWS.map(r => r.cents));
+  const th = (key, label, r) => `<th class="${r?"r":""}" style="cursor:pointer;white-space:nowrap" onclick="sortReturns('${key}')">${label}${k===key ? (dir<0?" ▾":" ▴") : ""}</th>`;
+  return `<table>
+    <tr>${th("name","Game")}${th("next","Next draw")}${th("price","Ticket",1)}${th("prize","Top prize",1)}${th("cents","Back per $1",1)}${th("pct","vs last 100 draws",1)}</tr>
+    ${rows.map(r => `<tr${r.good ? ` style="background:rgba(95,208,140,.08)"` : ""}>
+      <td><b style="color:${r.G.color}">${r.G.name}</b></td>
+      <td>${r.nextLabel}</td>
+      <td class="r">$${r.price}</td>
+      <td class="r">${r.V.plain ? `${money(r.prize)} <span class="note">per winner, recent</span>` : `${money(r.prize)} <span class="note">(${money(r.cash)} cash)</span>`}</td>
+      <td class="r"><b${r.cents===best ? ` style="color:var(--accent)"` : ""}>${(100*r.cents).toFixed(1)}¢</b>
+        <span style="display:inline-block;vertical-align:middle;width:60px;height:6px;background:rgba(127,127,127,.25);border-radius:3px;margin-left:6px">
+        <span style="display:block;height:6px;width:${Math.min(100,100*r.cents/0.6).toFixed(0)}%;background:${r.G.color};border-radius:3px"></span></span></td>
+      <td class="r">${r.good ? `<b style="color:var(--accent)">Good draw · ${ord(Math.round(100*r.pct))} pct</b>` : `${ord(Math.round(100*r.pct))} pct`}</td>
+    </tr>`).join("")}
+  </table>`;
+}
+function sortReturns(key){
+  RET_SORT = RET_SORT.k === key ? {k:key, dir:-RET_SORT.dir} : {k:key, dir: key==="name"||key==="next" ? 1 : -1};
+  const el = document.getElementById("returns-tbl"); if(el) el.innerHTML = returnsTable();
+}
+setInterval(() => {   // keep "Today / Tomorrow" current on a page left open
+  if(!RET_ROWS.length) return;
+  RET_ROWS.forEach(r => { const nd = nextDrawPT(r.G.days, r.G.time); r.next = nd.t; r.nextLabel = nd.label; });
+  const el = document.getElementById("returns-tbl"); if(el) el.innerHTML = returnsTable();
+}, 60000);
+function returnsBody(d){
+  RET_ROWS = returnsRows(d);
+  if(!RET_ROWS.length) return `<p class="note">Returns not computed yet.</p>`;
+  return `<p class="sub">Estimated cents back for each $1 on the recommended set, after federal tax and jackpot splitting.
+    Rebuilt on every refresh after a draw; tap a column to sort. Green = a top-10% draw for that game.</p>
+    <div id="returns-tbl">${returnsTable()}</div>
+    <p class="note">Every game returns well under $1, so each ticket loses money on average; this shows which loses least.
+    Assumptions are in each game's Ticket value row. Mega Millions is a $5 ticket, so the same cents per $1 costs 5× more per ticket.</p>`;
+}
+
 fetch("data.json", {cache:"no-cache"}).then(r=>r.json()).then(d=>{
   document.getElementById("updated").textContent =
     "Updated " + new Date(d.updated).toLocaleString() + " · auto-refreshes after every draw";
@@ -1139,6 +1214,8 @@ fetch("data.json", {cache:"no-cache"}).then(r=>r.json()).then(d=>{
   window.__tunedDensity = d.powerball.cluster.density ?? 0.94;
   window.__serverBT = d.powerball.cluster.backtest;
   PANELS = [
+    {key:"returns", title:"💵 Returns by game — cents back per $1", color:"var(--accent)", wide:true,
+     body:returnsBody(d)},
     ...(d.powerball.recommended ? [{key:"rec", title:"🎟 Recommended tickets", color:"var(--accent)", wide:true,
      body:recBody(d)}] : []),
     {key:"pb",      title:"Powerball",        color:"var(--pb)",  wide:false,
