@@ -15,6 +15,7 @@ Run from anywhere: paths resolve relative to the repo root.
 """
 
 import json
+import math
 import subprocess
 import sys
 from collections import Counter
@@ -184,6 +185,68 @@ def cluster_block():
     }
 
 
+# Mega Millions and Fantasy 5 (added Dec 2026). Their history comes from
+# California's prize tables (data/ca_prizes_<game>.csv, ~12 months from the
+# API, accumulating), so they get the same picks, ledger and ticket value,
+# and Mega Millions gets the crowd model; Fantasy 5 has no special ball, so
+# the crowd model's identities don't apply to it.
+EXTRA_GAMES = (("megamillions", "Mega Ball", 70, 24),
+               ("fantasy5", None, 39, None))
+EMPTY_FRAME = {"hot": [], "dead": [], "balls": []}
+
+
+def plain_tickets(N, draws, n_tickets=5):
+    """Screened random tickets, no number repeated across the set."""
+    rng = picker.rng
+    past = {frozenset(w) for _, w, _ in draws}
+    for _ in range(5000):
+        pool = list(range(1, N + 1))
+        rng.shuffle(pool)
+        tix = [sorted(pool[5 * i:5 * i + 5]) for i in range(n_tickets)]
+        if all(not picker.is_popular_pattern(t, None, set()) and frozenset(t) not in past
+               for t in tix):
+            return [{"whites": t, "special": None} for t in tix]
+    return [{"whites": t, "special": None} for t in tix]
+
+
+def extra_block(key, special_label, N, S):
+    blk = {"special_label": special_label, "white_max": N, "special_max": S,
+           "odds": math.comb(N, 5) * (S or 1)}
+    draws = hit_check.load_draws(key, DATA)
+    if len(draws) < 10:
+        return {**blk, "available": False, "draws": len(draws),
+                "reason": "Collecting California results; the next refresh fills this in."}
+    date, whites, sp = draws[-1]
+    blk.update({"available": True,
+                "latest": {"date": date, "whites": sorted(whites), "special": sp}})
+    game = {"white_max": N, "special_max": S}
+    if S:
+        blk["stats"] = freq_block(draws, game)
+    else:
+        n = len(draws)
+        wc = Counter(w for _, ws, _ in draws for w in ws)
+        stat, df = picker.chi_square_uniform(wc, N, 5 * n)
+        pv = picker.chi_square_pvalue(stat, df)
+        blk["stats"] = {"draws": n, "first_date": draws[0][0], "last_date": date,
+                        "white_hot": wc.most_common(10),
+                        "white_cold": wc.most_common()[:-11:-1],
+                        "chi2_white": {"stat": round(stat, 1), "df": df,
+                                       "p": round(pv, 4), "uniform": pv > 0.05}}
+    prize_csv = DATA / f"ca_prizes_{key}.csv"
+    if S:
+        blk["crowd"] = crowd.crowd_block(prize_csv, game)
+        tickets, summary = crowd.build_tickets(game, draws, EMPTY_FRAME,
+                                               EMPTY_FRAME, blk["crowd"])
+        source = "crowd" if (summary["white_used"] or summary["special_used"]) else "screened"
+        blk["recommended"] = {"source": source, "tickets": tickets, "crowd": summary}
+        blk["recommended"]["value"] = ev.value_block(prize_csv, key, game, tickets)
+    else:
+        tickets = plain_tickets(N, draws)
+        blk["recommended"] = {"source": "screened", "tickets": tickets}
+        blk["recommended"]["value"] = ev.value_block_plain(prize_csv, key, game, tickets)
+    return blk
+
+
 def main():
     # Previous run's picks were made for the draw after its `latest`; keep
     # them so they can be scored once that draw is in (see hit_check.py).
@@ -275,6 +338,12 @@ def main():
                 g["recommended"]["tickets"])
         except Exception as e:  # never block the refresh
             print(f"{key} value block failed: {e}", flush=True)
+
+    for key, label, N, S in EXTRA_GAMES:
+        try:
+            out[key] = extra_block(key, label, N, S)
+        except Exception as e:  # never block the refresh
+            print(f"{key} block failed: {e}", flush=True)
 
     hit_check.attach_results(out, prev, DATA)
 

@@ -48,6 +48,8 @@ TOP = 0.90           # flag when the next draw beats this share of history
 GAME = {
     "powerball":  {"price": 2.0, "cash_ratio": 0.45, "ca_share": 0.12, "reset": 20e6},
     "superlotto": {"price": 1.0, "cash_ratio": 0.50, "ca_share": 1.0,  "reset": 7e6},
+    "megamillions": {"price": 5.0, "cash_ratio": 0.45, "ca_share": 0.12, "reset": 50e6},
+    "fantasy5":   {"price": 1.0, "cash_ratio": 1.0,  "ca_share": 1.0,  "reset": None},
 }
 
 
@@ -171,4 +173,70 @@ def value_block(prize_csv, game_key, game, tickets):
         "assumptions": {"cash_ratio": cfg["cash_ratio"], "ca_share": cfg["ca_share"],
                         "federal_tax": FEDERAL_TAX, "tax_floor": TAX_FLOOR},
         "as_of": last["date"],
+    }
+
+
+# ------------------------------------------------- games with no special ball
+
+def load_plain(prize_csv):
+    """Fantasy 5 rows: whites, counts and amounts for tiers 5/4/3/2."""
+    import csv
+    from pathlib import Path
+    out = []
+    if not Path(prize_csv).exists():
+        return out
+    with open(prize_csv, newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                c = {t: int(r[f"c{t}"]) for t in ("5", "4", "3", "2")}
+            except (KeyError, ValueError, TypeError):
+                continue
+            a = {}
+            for t in ("5", "4", "3", "2"):
+                try:
+                    a[t] = float(r[f"a{t}"])
+                except (KeyError, ValueError, TypeError):
+                    a[t] = None
+            out.append({"date": r["draw_date"], "c": c, "a": a})
+    out.sort(key=lambda d: d["date"])
+    return out
+
+
+def value_block_plain(prize_csv, game_key, game, tickets):
+    """Fantasy 5: every tier pari-mutuel, top prize paid in cash, no special.
+    The amount California paid per winner already reflects sharing, so the
+    value uses recent per-winner medians directly. Match 2 = a free $1 ticket."""
+    cfg = GAME[game_key]
+    N = game["white_max"]
+    draws = load_plain(prize_csv)
+    if len(draws) < RECENT + 10:
+        return {"available": False,
+                "reason": f"Needs {RECENT + 10}+ California prize tables ({len(draws)} so far)."}
+    total = comb(N, 5)
+    probs = {str(k): comb(5, k) * comb(N - 5, 5 - k) / total for k in (5, 4, 3, 2)}
+
+    def per_dollar(window):
+        v = probs["2"] * cfg["price"]
+        meds = {}
+        for t in ("5", "4", "3"):
+            vals = [d["a"][t] for d in window if d["a"][t] and d["c"][t] > 0]
+            meds[t] = float(np.median(vals)) if vals else 0.0
+            v += probs[t] * _after_tax(meds[t])
+        return v / cfg["price"], meds
+
+    now, meds = per_dollar(draws[-RECENT:])
+    hist = [per_dollar(draws[i - RECENT:i])[0]
+            for i in range(max(RECENT, len(draws) - HISTORY), len(draws))]
+    pct = float(np.mean([h < now for h in hist])) if hist else None
+    tix = float(np.median([d["c"]["2"] / probs["2"] for d in draws[-RECENT:]]))
+    return {
+        "available": True, "plain": True,
+        "top_prize": round(meds["5"]), "tickets_next": round(tix, -3),
+        "avg_per_dollar": round(now, 3), "set_per_dollar": round(now, 3),
+        "tickets": [{"per_dollar": round(now, 3)} for _ in tickets],
+        "percentile": None if pct is None else round(pct, 3),
+        "history_draws": len(hist), "good_draw": pct is not None and pct >= TOP,
+        "price": cfg["price"],
+        "assumptions": {"federal_tax": FEDERAL_TAX, "tax_floor": TAX_FLOOR},
+        "as_of": draws[-1]["date"],
     }

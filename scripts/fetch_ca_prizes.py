@@ -34,10 +34,16 @@ PAGE_SIZE = 50  # API returns null for page sizes above 50
 GAMES = {
     "powerball": {"id": 12, "white_max": 69, "special_max": 26},
     "superlotto": {"id": 8, "white_max": 47, "special_max": 27},
+    # Added Dec 2026. Mega Millions: 5 of 70 + Mega Ball 1-24 (matrix since
+    # Apr 2025). Fantasy 5: 5 of 39, no special ball; tiers 5/4/3/2.
+    "megamillions": {"id": 15, "white_max": 70, "special_max": 24},
+    "fantasy5": {"id": 10, "white_max": 39, "special_max": None},
 }
+NO_SPECIAL_TIERS = ["5", "4", "3", "2"]
 TIERS = ["5s", "5", "4s", "4", "3s", "3", "2s", "1s", "0s"]
 HEADER = (["draw_date", "draw_number"] + [f"n{i}" for i in range(1, 6)] + ["special"]
-          + [f"c{t}" for t in TIERS] + [f"a{t}" for t in TIERS])
+          + [f"c{t}" for t in TIERS] + [f"a{t}" for t in TIERS]
+          + ["c2", "a2"])   # Fantasy 5 only (match 2 = free ticket)
 
 
 def ssl_context():
@@ -60,10 +66,10 @@ def get_json(url, ctx):
 def tier_key(description):
     """'5 + Mega' -> '5s', '4' -> '4', 'Powerball' -> '0s'; None if unknown."""
     d = (description or "").strip().lower()
-    m = re.match(r"^(\d)\s*(\+\s*\w+)?$", d)
+    m = re.match(r"^(\d)\s*(?:of\s*5)?\s*(\+.*)?$", d)
     if m:
         return m.group(1) + ("s" if m.group(2) else "")
-    if d in ("mega", "powerball", "mega number"):
+    if d in ("mega", "powerball", "mega number", "mega ball"):
         return "0s"
     return None
 
@@ -78,10 +84,13 @@ def parse_draw(draw, game):
             special = num
         else:
             whites.append(num)
-    if (len(whites) != 5 or len(set(whites)) != 5 or special is None
+    S = game["special_max"]
+    if (len(whites) != 5 or len(set(whites)) != 5
             or not all(1 <= w <= game["white_max"] for w in whites)
-            or not 1 <= special <= game["special_max"]):
+            or (S is None and special is not None)
+            or (S is not None and (special is None or not 1 <= special <= S))):
         return None
+    tiers = TIERS if S is not None else NO_SPECIAL_TIERS
     prizes = draw.get("Prizes") or {}
     prizes = prizes.values() if isinstance(prizes, dict) else prizes
     counts, amounts = {}, {}
@@ -91,13 +100,14 @@ def parse_draw(draw, game):
             continue
         counts[key] = int(p["Count"])
         amounts[key] = p.get("Amount")
-    if any(t not in counts for t in TIERS):
+    if any(t not in counts for t in tiers):
         return None
     row = {"draw_date": (draw.get("DrawDate") or "")[:10],
-           "draw_number": draw.get("DrawNumber"), "special": special}
+           "draw_number": draw.get("DrawNumber"),
+           "special": "" if special is None else special}
     for i, w in enumerate(sorted(whites), 1):
         row[f"n{i}"] = w
-    for t in TIERS:
+    for t in tiers:
         row[f"c{t}"] = counts[t]
         a = amounts.get(t)
         row[f"a{t}"] = "" if a is None else int(round(float(a)))

@@ -30,9 +30,14 @@ GIT = "/usr/bin/git" if Path("/usr/bin/git").exists() else "git"
 
 LEDGER_MAX = 100
 SOURCES = ("recommended", "cluster")
-SPECIAL_TAG = {"powerball": "PB", "superlotto": "M"}
+SPECIAL_TAG = {"powerball": "PB", "superlotto": "M", "megamillions": "MB",
+               "fantasy5": None}
 RESULTS_CSV = {"powerball": "official_results.csv",
-               "superlotto": "superlotto_results.csv"}
+               "superlotto": "superlotto_results.csv",
+               "megamillions": "ca_prizes_megamillions.csv",
+               "fantasy5": "ca_prizes_fantasy5.csv"}
+SPECIAL_COL = {"powerball": "powerball", "superlotto": "mega"}   # else "special"
+GAME_KEYS = ("powerball", "superlotto", "megamillions", "fantasy5")
 
 
 # ---------------------------------------------------------------- scoring
@@ -41,6 +46,8 @@ def tier_label(game_key, white_hits, special_hit):
     """Prize tier string ("3+PB", "4", "5+PB (JACKPOT)", "3+M", "PB" ...),
     or None when the ticket wins nothing."""
     tag = SPECIAL_TAG[game_key]
+    if tag is None:                      # Fantasy 5: no special ball
+        return {5: "5 (TOP PRIZE)", 4: "4", 3: "3", 2: "2 (free ticket)"}.get(white_hits)
     if white_hits == 5 and special_hit:
         return f"5+{tag} (JACKPOT)"
     if special_hit:
@@ -67,7 +74,8 @@ def tier_rank(white_hits, special_hit):
 def score_ticket(game_key, ticket, whites, special):
     th = {int(v) for v in ticket["whites"]}
     wh = len(th & {int(v) for v in whites})
-    sh = ticket.get("special") is not None and int(ticket["special"]) == int(special)
+    sh = (special is not None and ticket.get("special") is not None
+          and int(ticket["special"]) == int(special))
     return {"whites": sorted(th), "special": ticket.get("special"),
             "white_hits": wh, "special_hit": sh,
             "tier": tier_label(game_key, wh, sh),
@@ -108,7 +116,7 @@ def score_picks(game_key, game_block, draw, picks_from):
                         "white_hits": s["white_hits"], "special_hit": s["special_hit"]}
     return {"draw_date": draw["date"],
             "whites": sorted(int(v) for v in draw["whites"]),
-            "special": int(draw["special"]),
+            "special": None if draw["special"] is None else int(draw["special"]),
             "scored_against_picks_from": picks_from,
             "tickets": tickets,
             "best": best,
@@ -120,14 +128,17 @@ def score_picks(game_key, game_block, draw, picks_from):
 def load_draws(game_key, data_dir=DATA):
     """[(date, [whites], special)] sorted by date, from the repo's CSVs."""
     path = Path(data_dir) / RESULTS_CSV[game_key]
-    sp_col = "powerball" if game_key == "powerball" else "mega"
+    sp_col = SPECIAL_COL.get(game_key, "special")
     out = []
     try:
         with open(path, newline="") as f:
             for r in csv.DictReader(f):
                 try:
+                    sp = (r.get(sp_col) or "").strip()
+                    if not sp and SPECIAL_TAG.get(game_key) is not None:
+                        continue
                     out.append((r["draw_date"], [int(r[f"n{i}"]) for i in range(1, 6)],
-                                int(r[sp_col])))
+                                int(sp) if sp else None))
                 except (KeyError, TypeError, ValueError):
                     continue
     except FileNotFoundError:
@@ -175,7 +186,9 @@ def attach_results(out, prev, data_dir=DATA):
     """Fill out[game]['last_result'] / ['ledger'] for both games, given the
     new data.json dict `out` and the previous one `prev` (or None)."""
     prev = prev or {}
-    for key in ("powerball", "superlotto"):
+    for key in GAME_KEYS:
+        if key not in out:
+            continue
         new_g, old_g = out.get(key) or {}, prev.get(key) or {}
         last, ledger = old_g.get("last_result"), list(old_g.get("ledger") or [])
         new_date = (new_g.get("latest") or {}).get("date")

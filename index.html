@@ -7,7 +7,7 @@
 <style>
   /* dark-navy palette — matches hlash99.github.io */
   :root{--bg:#0a141f;--surface:#121f30;--surface2:#16273c;--line:rgba(255,255,255,.08);
-        --ink:#eaf2fc;--muted:#8fa6bd;--accent:#3ec9c4;--pb:#E24B4A;--slp:#E8B93E;}
+        --ink:#eaf2fc;--muted:#8fa6bd;--accent:#3ec9c4;--pb:#E24B4A;--slp:#E8B93E;--mm:#4a8fe2;--f5:#9b6ee8;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
@@ -150,7 +150,7 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function ballRow(whites, special, color, small){
   const c = small ? "ball sm" : "ball";
   return whites.map(w=>`<span class="${c}">${w}</span>`).join("")
-    + `<span class="${c} sp" style="background:${color}">${special}</span>`;
+    + (special == null ? "" : `<span class="${c} sp" style="background:${color}">${special}</span>`);
 }
 
 /* ---------------- panel content builders ---------------- */
@@ -506,23 +506,7 @@ function recGame(g, color, label){
        </table>`
     : `<div class="note">Chance this set wins something on a draw: <b>${pct(C.recommended.any_prize)}</b>
         (${C.recommended.distinct_whites} whites, ${C.recommended.distinct_specials} ${sl}s covered).</div>`;
-  const Vb = R.value;
-  const money = x => x >= 1e6 ? "$" + (x/1e6).toFixed(0) + "M" : "$" + Math.round(x).toLocaleString();
-  const cents = x => (100*x).toFixed(1) + "¢";
-  let val;
-  if(!Vb) val = `not computed yet`;
-  else if(!Vb.available) val = Vb.reason;
-  else {
-    const A = Vb.assumptions;
-    val = `Next draw: about <b>${money(Vb.jackpot_next)}</b> jackpot (${money(Vb.cash_next)} cash), ~${(Vb.tickets_next/1e6).toFixed(1)}M tickets sold.
-      Each $1 on this set is worth about <b>${cents(Vb.set_per_dollar)}</b> back after federal tax and jackpot splitting
-      (average ticket ${cents(Vb.avg_per_dollar)}).
-      ${Vb.good_draw
-        ? `<b style="color:var(--accent)">Good draw to play</b> — better value than ${Math.round(100*Vb.percentile)}% of the last ${Vb.history_draws} draws.`
-        : `Ordinary draw — better value than ${Math.round(100*Vb.percentile)}% of the last ${Vb.history_draws} draws (flag at 90%).`}
-      <span class="note" style="display:block;margin:4px 0 0">Estimates. Assumes the last jackpot rolled over, cash = ${Math.round(100*A.cash_ratio)}% of advertised${A.ca_share < 1 ? `, California = ${Math.round(100*A.ca_share)}% of national sales` : ""},
-      ${Math.round(100*A.federal_tax)}% federal tax on prizes $${A.tax_floor}+ (California doesn't tax lottery wins). Lower prizes at recent medians.</span>`;
-  }
+  const val = valueLine(R.value);
   return `<div>
     <h3>${label}</h3>
     ${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${crowdTag(t)}</div>`).join("")}
@@ -534,6 +518,66 @@ function recGame(g, color, label){
     </table>
     ${cmp}
   </div>`;
+}
+
+function valueLine(Vb){
+  const money = x => x >= 1e6 ? "$" + (x/1e6).toFixed(0) + "M" : "$" + Math.round(x).toLocaleString();
+  const cents = x => (100*x).toFixed(1) + "¢";
+  if(!Vb) return `not computed yet`;
+  if(!Vb.available) return Vb.reason;
+  const A = Vb.assumptions;
+  const flag = Vb.good_draw
+    ? `<b style="color:var(--accent)">Good draw to play</b> — better value than ${Math.round(100*Vb.percentile)}% of the last ${Vb.history_draws} draws.`
+    : `Ordinary draw — better value than ${Math.round(100*Vb.percentile)}% of the last ${Vb.history_draws} draws (flag at 90%).`;
+  if(Vb.plain) return `Top prize lately about <b>${money(Vb.top_prize)}</b> per winner, ~${Math.round(Vb.tickets_next/1000)}k tickets a draw.
+      Each $1 is worth about <b>${cents(Vb.set_per_dollar)}</b> back after federal tax (match 2 counted as a free ticket). ${flag}
+      <span class="note" style="display:block;margin:4px 0 0">Estimates from recent per-winner payouts, which already reflect sharing, so
+      every combination is worth the same here. ${Math.round(100*A.federal_tax)}% federal tax on prizes $${A.tax_floor}+, none below (California does not tax lottery wins).</span>`;
+  return `Next draw: about <b>${money(Vb.jackpot_next)}</b> jackpot (${money(Vb.cash_next)} cash), ~${(Vb.tickets_next/1e6).toFixed(1)}M tickets sold.
+      Each $1 on this set is worth about <b>${cents(Vb.set_per_dollar)}</b> back after federal tax and jackpot splitting
+      (average ticket ${cents(Vb.avg_per_dollar)}). ${flag}
+      <span class="note" style="display:block;margin:4px 0 0">Estimates. Assumes the last jackpot rolled over, cash = ${Math.round(100*A.cash_ratio)}% of advertised${A.ca_share < 1 ? `, California = ${Math.round(100*A.ca_share)}% of national sales` : ""},
+      ${Math.round(100*A.federal_tax)}% federal tax on prizes $${A.tax_floor}+ (California does not tax lottery wins). Lower prizes at recent medians.</span>`;
+}
+
+function extraBody(g, color, sub){
+  if(!g) return `<p class="sub">${sub}</p><div class="note">Collecting California results; the next refresh fills this in.</div>`;
+  if(!g.available) return `<p class="sub">${sub}</p><div class="note">${g.reason}</div>`;
+  const L = g.latest, S = g.stats, R = g.recommended, sl = g.special_label, K = g.crowd;
+  const tag = t => (t.crowd != null && R.crowd && (R.crowd.white_used || R.crowd.special_used))
+    ? `<span class="note" style="margin:0 0 0 6px">${crowdPct(t.crowd)} crowd</span>` : "";
+  let cr;
+  if(!sl) cr = `does not apply: Fantasy 5 has no special ball and California does not count losing tickets, so the winner counts cannot show which numbers people hold`;
+  else if(!K || !K.available) cr = `collecting California prize tables${K && K.draws!=null ? ` (${K.draws} draws so far)` : ""}; tickets are screened random for now`;
+  else {
+    const part = (on, o, what) => on
+      ? `<b style="color:var(--accent)">${what} applied</b> (forecast r ${sgn(o.r)}, p ${fmtP(o.p)}, ${o.draws} draws it had not seen)`
+      : `${what} not applied yet (r ${o.r==null?"n/a":sgn(o.r)}, p ${fmtP(o.p)} over ${o.draws} draws; needs p &lt; ${K.alpha} on ≥ ${K.min_oos})`;
+    cr = part(K.white.gate_open, K.white.oos, "white balls") + "; " + part(K.special.gate_open, K.special.oos, sl);
+  }
+  const led = g.ledger || [];
+  const rank = b => b ? b.white_hits*2 + (b.special_hit?1:0) : -1;
+  const best = led.reduce((b,e)=> rank(e.best) > rank(b) ? e.best : b, null);
+  const track = led.length
+    ? `${led.length} draw${led.length>1?"s":""} scored; best ${best && best.tier ? best.tier : "no prize"}${g.last_result ? ` · last (${g.last_result.draw_date}): ${g.last_result.best.tier || "no prize"}` : ""}`
+    : `starts scoring once the next draw is in`;
+  const chiOk = S.chi2_white.uniform;
+  return `<p class="sub">${sub}</p>
+    <h3>Latest draw · ${L.date}</h3>
+    <div class="balls">${ballRow(L.whites, L.special, color)}</div>
+    <h3>Recommended tickets</h3>
+    ${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${tag(t)}</div>`).join("")}
+    <table style="margin-top:10px">
+      <tr><td style="width:96px;color:var(--muted)">Ticket value</td><td>${valueLine(R.value)}</td></tr>
+      <tr><td style="color:var(--muted)">Crowd model</td><td>${cr}</td></tr>
+      <tr><td style="color:var(--muted)">Track record</td><td>${track}</td></tr>
+    </table>
+    <h3>Most drawn · last ${S.draws} draws (${S.first_date} → ${S.last_date})</h3>
+    <div class="chips">${S.white_hot.map(([n,c])=>`<span class="chip"><b>${n}</b> ${c}×</span>`).join("")}</div>
+    <div class="verdict ${chiOk?'ok':'warn'}">${chiOk
+      ? `χ² test: consistent with a fair draw (p=${fmtP(S.chi2_white.p)})`
+      : `χ² test flags non-uniformity (p=${fmtP(S.chi2_white.p)}); check data first`}</div>
+    <div class="note">Top-prize odds per ticket: 1 in ${g.odds.toLocaleString()}, unchanged by any strategy.</div>`;
 }
 
 function recBody(d){
@@ -1101,6 +1145,10 @@ fetch("data.json", {cache:"no-cache"}).then(r=>r.json()).then(d=>{
      body:`<p class="sub">Mon · Wed · Sat · 5 of 69 + Powerball 1–26</p>`+gameBody(d.powerball,"var(--pb)")},
     {key:"slp",     title:"SuperLotto Plus",  color:"var(--slp)", wide:false,
      body:`<p class="sub">Wed · Sat · 5 of 47 + Mega 1–27</p>`+gameBody(d.superlotto,"var(--slp)")},
+    {key:"mm",      title:"Mega Millions",    color:"var(--mm)",  wide:false,
+     body:extraBody(d.megamillions, "var(--mm)", "Tue · Fri · 5 of 70 + Mega Ball 1–24 · $5")},
+    {key:"f5",      title:"Fantasy 5",        color:"var(--f5)",  wide:false,
+     body:extraBody(d.fantasy5, "var(--f5)", "Daily · 5 of 39 · $1")},
     {key:"cluster", title:"Cluster-method picks — pairwise density (f5.jsl port)", color:"var(--pb)", wide:true,
      body:clusterBody(d.powerball.cluster, d.superlotto.cluster.reason)},
     {key:"order",   title:"Does ball 1 influence ball 2? — drawn-order test", color:"var(--pb)", wide:true,

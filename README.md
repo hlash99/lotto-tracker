@@ -76,6 +76,18 @@ draw nights), commits fresh data, and GitHub Pages serves the result.
   the method requires drawn order, which CA does not publish for SuperLotto
   (CPRA records request is the open path).
 
+## Mega Millions and Fantasy 5 (added Dec 2026)
+
+Both come from California's prize tables (`fetch_ca_prizes.py`, game ids 15
+and 10), so their history starts with the ~12 months the CA API exposes and
+accumulates from there. Each gets a latest draw, hot/cold + chi-square,
+five recommended tickets (screened random, no number repeated across the
+set), ticket value and hit scoring in the ledger. Mega Millions also gets the
+crowd model, gated the same way as the other games. Fantasy 5 has no special
+ball and California doesn't count losing tickets, so the crowd model's
+identities don't apply; its ticket value uses recent per-winner payouts
+(which already reflect sharing) and counts match 2 as a free $1 ticket.
+
 ## Layout
 
 ```
