@@ -129,6 +129,13 @@ def fetch_game(key, out_dir, ctx):
         for draw in data.get("PreviousDraws") or []:
             row = parse_draw(draw, game)
             if row is None:
+                if not skipped:       # one sample per run, to see why
+                    wn = draw.get("WinningNumbers") or {}
+                    pz = draw.get("Prizes") or {}
+                    pz = pz.values() if isinstance(pz, dict) else pz
+                    print(f"{key}: first skipped draw {draw.get('DrawNumber')}: numbers "
+                          f"{[(v.get('Number'), v.get('IsSpecial')) for v in wn.values()]}, tiers "
+                          f"{[(p.get('PrizeTypeDescription'), p.get('Count')) for p in pz]}")
                 skipped += 1
             else:
                 rows[int(row["draw_number"])] = row
