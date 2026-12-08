@@ -33,6 +33,7 @@ import stacked_frame as sf  # noqa: E402
 import consolidated as co  # noqa: E402
 import hit_check  # noqa: E402
 import crowd  # noqa: E402
+import ev  # noqa: E402
 
 ORDER_TEST_PERMS = 5000
 
@@ -264,6 +265,16 @@ def main():
             rec["source"] = "crowd"
         rec["compare"]["recommended"] = co.prize_profile(
             tickets, g["white_max"], g["special_max"])
+
+    # Ticket value: cash, after federal tax and jackpot splitting (ev.py).
+    for key in ("powerball", "superlotto"):
+        g = out[key]
+        try:
+            g["recommended"]["value"] = ev.value_block(
+                DATA / f"ca_prizes_{key}.csv", key, game_draws[key][0],
+                g["recommended"]["tickets"])
+        except Exception as e:  # never block the refresh
+            print(f"{key} value block failed: {e}", flush=True)
 
     hit_check.attach_results(out, prev, DATA)
 

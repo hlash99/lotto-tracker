@@ -506,11 +506,29 @@ function recGame(g, color, label){
        </table>`
     : `<div class="note">Chance this set wins something on a draw: <b>${pct(C.recommended.any_prize)}</b>
         (${C.recommended.distinct_whites} whites, ${C.recommended.distinct_specials} ${sl}s covered).</div>`;
+  const Vb = R.value;
+  const money = x => x >= 1e6 ? "$" + (x/1e6).toFixed(0) + "M" : "$" + Math.round(x).toLocaleString();
+  const cents = x => (100*x).toFixed(1) + "¢";
+  let val;
+  if(!Vb) val = `not computed yet`;
+  else if(!Vb.available) val = Vb.reason;
+  else {
+    const A = Vb.assumptions;
+    val = `Next draw: about <b>${money(Vb.jackpot_next)}</b> jackpot (${money(Vb.cash_next)} cash), ~${(Vb.tickets_next/1e6).toFixed(1)}M tickets sold.
+      Each $1 on this set is worth about <b>${cents(Vb.set_per_dollar)}</b> back after federal tax and jackpot splitting
+      (average ticket ${cents(Vb.avg_per_dollar)}).
+      ${Vb.good_draw
+        ? `<b style="color:var(--accent)">Good draw to play</b> — better value than ${Math.round(100*Vb.percentile)}% of the last ${Vb.history_draws} draws.`
+        : `Ordinary draw — better value than ${Math.round(100*Vb.percentile)}% of the last ${Vb.history_draws} draws (flag at 90%).`}
+      <span class="note" style="display:block;margin:4px 0 0">Estimates. Assumes the last jackpot rolled over, cash = ${Math.round(100*A.cash_ratio)}% of advertised${A.ca_share < 1 ? `, California = ${Math.round(100*A.ca_share)}% of national sales` : ""},
+      ${Math.round(100*A.federal_tax)}% federal tax on prizes $${A.tax_floor}+ (California doesn't tax lottery wins). Lower prizes at recent medians.</span>`;
+  }
   return `<div>
     <h3>${label}</h3>
     ${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${crowdTag(t)}</div>`).join("")}
     <table style="margin-top:10px">
-      <tr><td style="width:96px;color:var(--muted)">Crowd model</td><td>${cr}</td></tr>
+      <tr><td style="width:96px;color:var(--muted)">Ticket value</td><td>${val}</td></tr>
+      <tr><td style="color:var(--muted)">Crowd model</td><td>${cr}</td></tr>
       <tr><td style="color:var(--muted)">Hot pixels</td><td>${px}</td></tr>
       <tr><td style="color:var(--muted)">Cluster method</td><td>${cl}</td></tr>
     </table>

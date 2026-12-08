@@ -2051,6 +2051,48 @@
     "special_used": true,
     "disjoint": true,
     "crowd_mean": 0.717
+   },
+   "value": {
+    "available": true,
+    "jackpot_next": 122000000.0,
+    "cash_next": 54900000,
+    "tickets_next": 10581000.0,
+    "avg_per_dollar": 0.243,
+    "avg_share": 0.9821,
+    "tickets": [
+     {
+      "per_dollar": 0.243,
+      "share": 0.988
+     },
+     {
+      "per_dollar": 0.243,
+      "share": 0.9866
+     },
+     {
+      "per_dollar": 0.243,
+      "share": 0.9874
+     },
+     {
+      "per_dollar": 0.243,
+      "share": 0.987
+     },
+     {
+      "per_dollar": 0.243,
+      "share": 0.9866
+     }
+    ],
+    "set_per_dollar": 0.243,
+    "percentile": 0.51,
+    "history_draws": 100,
+    "good_draw": false,
+    "price": 2.0,
+    "assumptions": {
+     "cash_ratio": 0.45,
+     "ca_share": 0.12,
+     "federal_tax": 0.37,
+     "tax_floor": 600
+    },
+    "as_of": "2026-12-05"
    }
   },
   "last_result": {
@@ -12235,6 +12277,48 @@
     "special_used": true,
     "disjoint": true,
     "crowd_mean": 0.785
+   },
+   "value": {
+    "available": true,
+    "jackpot_next": 21000000.0,
+    "cash_next": 10500000,
+    "tickets_next": 2243000.0,
+    "avg_per_dollar": 0.325,
+    "avg_share": 0.9734,
+    "tickets": [
+     {
+      "per_dollar": 0.326,
+      "share": 0.9794
+     },
+     {
+      "per_dollar": 0.326,
+      "share": 0.9785
+     },
+     {
+      "per_dollar": 0.326,
+      "share": 0.9789
+     },
+     {
+      "per_dollar": 0.326,
+      "share": 0.9792
+     },
+     {
+      "per_dollar": 0.326,
+      "share": 0.9791
+     }
+    ],
+    "set_per_dollar": 0.326,
+    "percentile": 0.415,
+    "history_draws": 94,
+    "good_draw": false,
+    "price": 1.0,
+    "assumptions": {
+     "cash_ratio": 0.5,
+     "ca_share": 1.0,
+     "federal_tax": 0.37,
+     "tax_floor": 600
+    },
+    "as_of": "2026-12-05"
    }
   },
   "order_note": "CA Lottery publishes SuperLotto numbers sorted; drawn order is not available from any official feed.",

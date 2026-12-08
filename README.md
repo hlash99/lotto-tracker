@@ -42,6 +42,14 @@ draw nights), commits fresh data, and GitHub Pages serves the result.
   leave-one-draw-out with a label-permutation p. When a gate is open the
   recommended tickets are drawn from the least-crowded slice of screened
   random tickets — same odds of winning, larger expected prize.
+- **Ticket value** (`scripts/ev.py`, both games): what each recommended ticket
+  is worth per dollar in cash, after 37% federal tax (California doesn't tax
+  lottery wins) and the expected jackpot split (Poisson, using the crowd
+  model's co-winner estimate). Next jackpot and ticket sales are estimated
+  from California's prize tables; cash ratio and California's share of
+  national Powerball sales are assumptions at the top of the script. Flags a
+  draw as a good one to play when its value beats 90% of the last 100 draws.
+  Value only - it doesn't change the odds.
 - **One recommended ticket set per game** (`scripts/consolidated.py`):
   confirmed hot/dead pixels are always applied; the cluster method's tickets
   are used only once its *out-of-sample* record (draws after the 2026-10-11
