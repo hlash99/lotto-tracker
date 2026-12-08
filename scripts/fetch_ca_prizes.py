@@ -66,6 +66,9 @@ def get_json(url, ctx):
 def tier_key(description):
     """'5 + Mega' -> '5s', '4' -> '4', 'Powerball' -> '0s'; None if unknown."""
     d = (description or "").strip().lower()
+    # Fantasy 5 words it "Matched 4 of 5 numbers"
+    d = re.sub(r"^matched\s+", "", d)
+    d = re.sub(r"\s+numbers?\b", "", d).strip()
     m = re.match(r"^(\d)\s*(?:of\s*5)?\s*(\+.*)?$", d)
     if m:
         return m.group(1) + ("s" if m.group(2) else "")
