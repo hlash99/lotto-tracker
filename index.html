@@ -260,6 +260,17 @@
   .stat .v{font-size:16px;font-weight:800;margin-top:2px;text-shadow:0 0 16px rgba(255,255,255,.2);overflow-wrap:anywhere}
   .stat .s{font-size:11.5px;color:var(--muted)}
   details.raw{margin:18px 0 0}
+  .kv{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+  .kv span{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .kv span b{color:var(--ink);font-weight:700}
+  .kv span.good{border-color:var(--accent)} .kv span.good b{color:var(--accent)}
+  details.info{margin:8px 0 4px}
+  details.info summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:99px}
+  details.info summary::-webkit-details-marker{display:none}
+  details.info summary::before{content:"ⓘ";font-size:13px}
+  details.info summary:hover{color:var(--ink)}
+  details.info[open] summary{margin-bottom:8px}
+  details.info > p.sub{margin-top:0}
   details.raw summary{cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
   details.raw summary:hover{color:var(--ink)}
   details.raw[open] summary{margin-bottom:6px}
@@ -750,17 +761,35 @@ function recGame(g, color, label){
     : `<div class="note">Chance this set wins something on a draw: <b>${pct(C.recommended.any_prize)}</b>
         (${C.recommended.distinct_whites} whites, ${C.recommended.distinct_specials} ${sl}s covered).</div>`;
   const val = valueLine(R.value);
+  const crowdOn = K && K.available && RC && RC.crowd_mean != null && (RC.white_used || RC.special_used);
+  const pxOn = P.hot.length||P.dead.length||P.hot_special.length||P.dead_special.length;
+  const status = `<span>Crowd <b>${crowdOn ? crowdPct(RC.crowd_mean) + " co-winners" : "off"}</b></span>`
+    + `<span>Hot pixels <b>${pxOn ? "applied" : "none"}</b></span>`
+    + (R.gate ? `<span>Cluster <b>${R.source === "cluster" ? "on" : "off"}</b></span>` : "")
+    + `<span>Any prize <b>${pct(C.recommended.any_prize)}</b></span>`;
   return `<div>
     <h3>${label}</h3>
     ${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${crowdTag(t)}</div>`).join("")}
-    <table style="margin-top:10px">
+    <div class="kv">${valueShort(R.value)}${status}</div>
+    <details class="info"><summary>Details &amp; assumptions</summary>
+    <table style="margin-top:4px">
       <tr><td style="width:96px;color:var(--muted)">Ticket value</td><td>${val}</td></tr>
       <tr><td style="color:var(--muted)">Crowd model</td><td>${cr}</td></tr>
       <tr><td style="color:var(--muted)">Hot pixels</td><td>${px}</td></tr>
       <tr><td style="color:var(--muted)">Cluster method</td><td>${cl}</td></tr>
     </table>
     ${cmp}
+    </details>
   </div>`;
+}
+
+function valueShort(Vb){
+  if(!Vb || !Vb.available) return "";
+  const money = x => x >= 1e6 ? "$" + (x/1e6).toFixed(0) + "M" : "$" + Math.round(x).toLocaleString();
+  const cents = x => (100*x).toFixed(1) + "¢";
+  const rank = `<span class="${Vb.good_draw?"good":""}">${Vb.good_draw?"<b>Good draw</b> · ":""}better than <b>${Math.round(100*Vb.percentile)}%</b> of draws</span>`;
+  if(Vb.plain) return `<span>Top prize <b>${money(Vb.top_prize)}</b></span><span>$1 → <b>${cents(Vb.set_per_dollar)}</b></span>${rank}`;
+  return `<span>Jackpot <b>${money(Vb.jackpot_next)}</b></span><span>Cash <b>${money(Vb.cash_next)}</b></span><span>$1 → <b>${cents(Vb.set_per_dollar)}</b></span>${rank}`;
 }
 
 function valueLine(Vb){
@@ -810,11 +839,14 @@ function extraBody(g, color, sub){
     <div class="balls">${ballRow(L.whites, L.special, color)}</div>
     <h3>Recommended tickets</h3>
     ${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${tag(t)}</div>`).join("")}
-    <table style="margin-top:10px">
+    <div class="kv">${valueShort(R.value)}</div>
+    <div class="note">Track record: ${track}</div>
+    <details class="info"><summary>Details &amp; assumptions</summary>
+    <table style="margin-top:4px">
       <tr><td style="width:96px;color:var(--muted)">Ticket value</td><td>${valueLine(R.value)}</td></tr>
       <tr><td style="color:var(--muted)">Crowd model</td><td>${cr}</td></tr>
-      <tr><td style="color:var(--muted)">Track record</td><td>${track}</td></tr>
     </table>
+    </details>
     <h3>Most drawn · last ${S.draws} draws (${S.first_date} → ${S.last_date})</h3>
     <div class="chips">${S.white_hot.map(([n,c])=>`<span class="chip"><b>${n}</b> ${c}×</span>`).join("")}</div>
     <div class="verdict ${chiOk?'ok':'warn'}">${chiOk
@@ -928,8 +960,19 @@ function renderPanels(){
       <div class="pbody">${p.body}</div>`;
     (p.key === "rec" ? top : grid).appendChild(el);   // recommended tickets pinned above everything
   }
+  foldIntros();
   wireDnD(); wireCollapse();
   motionPanels();
+}
+
+function foldIntros(){   // long explanations start folded; short ones (draw days) stay
+  document.querySelectorAll(".pbody > p.sub").forEach(p=>{
+    if(p.textContent.trim().length < 140) return;
+    const d = document.createElement("details");
+    d.className = "info";
+    d.innerHTML = "<summary>How this works</summary>";
+    p.replaceWith(d); d.appendChild(p);
+  });
 }
 
 function wireCollapse(){
