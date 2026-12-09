@@ -86,6 +86,7 @@
 
   /* ---- panels ---- */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  #topgrid:empty{display:none}
   @media(max-width:860px){.grid{grid-template-columns:1fr}.panel.wide{grid-column:auto}}
   .panel{background:var(--glass),rgba(16,27,43,.74);border:1px solid var(--line);border-radius:20px;padding:0;position:relative;overflow:hidden;
     box-shadow:0 18px 50px -24px rgba(0,0,0,.7);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .2s}
@@ -310,6 +311,8 @@
     <div class="updated"><span class="pulse"></span><span id="updated">Loading…</span></div>
   </header>
 
+  <div class="grid" id="topgrid"></div>  <!-- suggested numbers: always first -->
+
   <section class="hero" id="hero" style="display:none">
     <div class="hero-top">
       <div>
@@ -373,7 +376,7 @@ function watchDraw(root){
 }
 let panelsShown = false;
 function motionPanels(){
-  document.querySelectorAll('#grid > .panel').forEach(p => {
+  document.querySelectorAll('#topgrid > .panel, #grid > .panel').forEach(p => {
     p.classList.add('reveal');
     if(drawIO && !panelsShown) drawIO.observe(p); else p.classList.add('in');
   });
@@ -913,8 +916,8 @@ function renderPanels(){
     const ia=order.indexOf(a.key), ib=order.indexOf(b.key);
     return (ia<0?PANELS.indexOf(a):ia) - (ib<0?PANELS.indexOf(b):ib);
   });
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
+  const grid = document.getElementById("grid"), top = document.getElementById("topgrid");
+  grid.innerHTML = ""; top.innerHTML = "";
   for(const p of PANELS){
     const el = document.createElement("div");
     el.className = "panel" + (p.wide?" wide":"") + (coll.has(p.key)?" collapsed":"");
@@ -923,7 +926,7 @@ function renderPanels(){
       <div class="phead" draggable="true"><span class="handle">⠿</span><h2>${p.title}</h2>
         <button class="coll" title="collapse">▾</button></div>
       <div class="pbody">${p.body}</div>`;
-    grid.appendChild(el);
+    (p.key === "rec" ? top : grid).appendChild(el);   // recommended tickets pinned above everything
   }
   wireDnD(); wireCollapse();
   motionPanels();
