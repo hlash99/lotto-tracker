@@ -715,7 +715,7 @@ function wireCrowd(){
   if(!seg) return;
   seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
-    document.getElementById("cr-view").innerHTML = crowdView(b.dataset.g);
+    document.getElementById("cr-view").innerHTML = crowdView(b.dataset.g); foldIntros(document.getElementById("cr-view"));
   });
 }
 
@@ -887,7 +887,7 @@ function wireFrame(){
   const show = k=>{
     if(!FRAME_GAMES[k]) k = "powerball";
     seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.g===k));
-    document.getElementById("fr-view").innerHTML = frameView(k);
+    document.getElementById("fr-view").innerHTML = frameView(k); foldIntros(document.getElementById("fr-view"));
   };
   seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     show(b.dataset.g);
@@ -965,14 +965,17 @@ function renderPanels(){
   motionPanels();
 }
 
-function foldIntros(){   // long explanations start folded; short ones (draw days) stay
-  document.querySelectorAll(".pbody > p.sub").forEach(p=>{
-    if(p.textContent.trim().length < 140) return;
+function foldIntros(root){   // long explanations start folded; short ones (draw days, verdicts) stay
+  root = root || document;
+  const fold = (el, label) => {
+    if(el.closest("details") || el.textContent.trim().length < 140) return;
     const d = document.createElement("details");
     d.className = "info";
-    d.innerHTML = "<summary>How this works</summary>";
-    p.replaceWith(d); d.appendChild(p);
-  });
+    d.innerHTML = `<summary>${label}</summary>`;
+    el.replaceWith(d); d.appendChild(el);
+  };
+  root.querySelectorAll(".pbody > p.sub").forEach(p=>fold(p, "How this works"));
+  root.querySelectorAll(".pbody div.note").forEach(n=>{ if(n.textContent.trim().length >= 200) fold(n, "More"); });
 }
 
 function wireCollapse(){
