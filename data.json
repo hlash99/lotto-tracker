@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-12T20:16:17+00:00",
+ "updated": "2026-12-13T05:08:00+00:00",
  "powerball": {
   "special_label": "Powerball",
   "white_max": 69,
   "special_max": 26,
   "odds": 292201338,
   "latest": {
-   "date": "2026-12-09",
+   "date": "2026-12-12",
    "whites": [
-    11,
     19,
-    46,
-    47,
-    60
+    33,
+    51,
+    54,
+    55
    ],
    "drawn_order": [
-    47,
+    55,
+    51,
     19,
-    60,
-    46,
-    11
+    33,
+    54
    ],
-   "special": 5,
+   "special": 25,
    "power_play": "2"
   },
   "stats": {
@@ -172,51 +172,51 @@
   "picks": [
    {
     "whites": [
-     25,
-     29,
-     34,
-     50,
-     67
+     1,
+     31,
+     32,
+     39,
+     62
     ],
-    "special": 11
+    "special": 26
    },
    {
     "whites": [
-     2,
-     19,
-     26,
-     42,
-     52
-    ],
-    "special": 12
-   },
-   {
-    "whites": [
-     2,
-     27,
-     33,
-     61,
-     64
-    ],
-    "special": 24
-   },
-   {
-    "whites": [
-     43,
-     49,
-     57,
+     10,
+     24,
+     28,
      60,
-     67
+     63
     ],
-    "special": 13
+    "special": 15
    },
    {
     "whites": [
-     14,
-     16,
-     18,
-     43,
-     57
+     6,
+     13,
+     26,
+     48,
+     63
+    ],
+    "special": 21
+   },
+   {
+    "whites": [
+     1,
+     28,
+     39,
+     60,
+     66
+    ],
+    "special": 10
+   },
+   {
+    "whites": [
+     24,
+     26,
+     49,
+     51,
+     54
     ],
     "special": 10
    }
@@ -1456,53 +1456,53 @@
    "tickets": [
     {
      "whites": [
-      2,
-      5,
-      10,
-      24,
-      52
-     ],
-     "special": 1
-    },
-    {
-     "whites": [
       18,
-      31,
-      38,
-      53,
-      69
-     ],
-     "special": 17
-    },
-    {
-     "whites": [
-      11,
-      27,
-      29,
-      34,
-      47
-     ],
-     "special": 19
-    },
-    {
-     "whites": [
-      9,
-      15,
-      18,
-      34,
-      50
-     ],
-     "special": 22
-    },
-    {
-     "whites": [
-      2,
-      4,
-      21,
-      43,
+      28,
+      30,
+      60,
       62
      ],
-     "special": 12
+     "special": 25
+    },
+    {
+     "whites": [
+      14,
+      29,
+      37,
+      50,
+      61
+     ],
+     "special": 16
+    },
+    {
+     "whites": [
+      22,
+      43,
+      44,
+      60,
+      61
+     ],
+     "special": 10
+    },
+    {
+     "whites": [
+      12,
+      32,
+      33,
+      34,
+      62
+     ],
+     "special": 4
+    },
+    {
+     "whites": [
+      25,
+      34,
+      51,
+      60,
+      68
+     ],
+     "special": 3
     }
    ],
    "sims": 2000
@@ -1731,32 +1731,32 @@
    }
   },
   "order_test": {
-   "draws": 1444,
+   "draws": 1445,
    "perms": 5000,
    "results": [
     {
      "name": "lag-1 correlation (ball i vs ball i+1)",
      "observed": -0.0152,
-     "null_mean": -0.0189,
-     "p": 0.7195
+     "null_mean": -0.0188,
+     "p": 0.7167
     },
     {
      "name": "mean |step| between successive balls",
-     "observed": 23.4117,
-     "null_mean": 23.4143,
-     "p": 0.986
+     "observed": 23.4078,
+     "null_mean": 23.4089,
+     "p": 0.9956
     },
     {
      "name": "position effect (var of position means)",
-     "observed": 0.36,
-     "null_mean": 0.224,
-     "p": 0.171
+     "observed": 0.3516,
+     "null_mean": 0.2233,
+     "p": 0.178
     },
     {
      "name": "mean value of first ball drawn",
-     "observed": 34.8019,
-     "null_mean": 35.339,
-     "p": 0.2533
+     "observed": 34.8159,
+     "null_mean": 35.3437,
+     "p": 0.2629
     }
    ],
    "dependence_detected": false
@@ -1765,8 +1765,8 @@
    "window": 270,
    "density": 0.77,
    "window_dates": [
-    "2025-03-22",
-    "2026-12-09"
+    "2025-03-24",
+    "2026-12-12"
    ],
    "pools": [
     [
@@ -1787,7 +1787,7 @@
     [
      53,
      52,
-     48
+     43
     ],
     [
      44,
@@ -1887,46 +1887,46 @@
      "best_past_overlap": 3
     }
    ],
-   "special_pick": 4,
+   "special_pick": 21,
    "special_cluster": [
-    1,
-    9
+    18,
+    26
    ],
    "backtest": {
     "window": 270,
-    "tested": 1174,
-    "tickets": 5870,
+    "tested": 1175,
+    "tickets": 5875,
     "tallies": [
      3920,
-     1691,
+     1696,
      232,
      27,
      0,
      0
     ],
-    "mean_matches": 0.3809,
+    "mean_matches": 0.3814,
     "random_mean": 0.3623,
-    "mean_ratio": 1.0513,
+    "mean_ratio": 1.0528,
     "obs3": 27,
-    "exp3": 10.7,
+    "exp3": 10.71,
     "z3": 4.98,
     "special_hits": 48,
-    "special_preds": 1174,
+    "special_preds": 1175,
     "special_rate": 0.0409,
     "special_random": 0.0385,
     "exact": {
-     "draws": 1174,
-     "obs": 2236,
-     "exp": 2126.8,
-     "ratio": 1.051,
-     "z": 1.33,
-     "p": 0.0911
+     "draws": 1175,
+     "obs": 2241,
+     "exp": 2128.6,
+     "ratio": 1.053,
+     "z": 1.37,
+     "p": 0.085
     },
     "exact_special": {
-     "draws": 1174,
+     "draws": 1175,
      "hits": 48,
      "exp": 45.2,
-     "p": 0.3533
+     "p": 0.3555
     }
    },
    "tuning": {
@@ -1946,57 +1946,57 @@
     {
      "whites": [
       33,
-      40,
-      52,
-      57,
-      64
+      41,
+      45,
+      47,
+      51
      ],
-     "special": 10,
-     "crowd": 0.675
+     "special": 4,
+     "crowd": 0.734
     },
     {
      "whites": [
       15,
-      47,
-      48,
-      60,
-      68
+      49,
+      50,
+      53,
+      58
      ],
      "special": 3,
-     "crowd": 0.715
+     "crowd": 0.728
     },
     {
      "whites": [
-      36,
-      43,
-      53,
-      62,
-      65
+      11,
+      57,
+      60,
+      64,
+      66
      ],
-     "special": 21,
-     "crowd": 0.632
-    },
-    {
-     "whites": [
-      29,
-      49,
-      54,
-      56,
-      69
-     ],
-     "special": 26,
-     "crowd": 0.731
+     "special": 19,
+     "crowd": 0.713
     },
     {
      "whites": [
       32,
-      42,
-      46,
-      50,
-      63
+      37,
+      52,
+      54,
+      67
      ],
-     "special": 4,
-     "crowd": 0.701
+     "special": 21,
+     "crowd": 0.693
+    },
+    {
+     "whites": [
+      12,
+      48,
+      56,
+      61,
+      65
+     ],
+     "special": 26,
+     "crowd": 0.722
     }
    ],
    "gate": {
@@ -2004,29 +2004,29 @@
     "min_draws": 100,
     "alpha": 0.01,
     "whites": {
-     "draws": 26,
-     "obs": 39,
-     "exp": 47.1,
-     "ratio": 0.828,
-     "z": -0.65,
-     "p": 0.7434
+     "draws": 27,
+     "obs": 44,
+     "exp": 48.9,
+     "ratio": 0.9,
+     "z": -0.39,
+     "p": 0.6514
     },
     "special": {
-     "draws": 26,
+     "draws": 27,
      "hits": 2,
      "exp": 1.0,
-     "p": 0.2642
+     "p": 0.2786
     },
     "open_whites": false,
     "open_special": false
    },
    "insample": {
-    "draws": 1174,
-    "obs": 2236,
-    "exp": 2126.8,
-    "ratio": 1.051,
-    "z": 1.33,
-    "p": 0.0911
+    "draws": 1175,
+    "obs": 2241,
+    "exp": 2128.6,
+    "ratio": 1.053,
+    "z": 1.37,
+    "p": 0.085
    },
    "pixels": {
     "hot": [],
@@ -2036,12 +2036,12 @@
    },
    "compare": {
     "recommended": {
-     "any_prize": 0.1996,
+     "any_prize": 0.199,
      "distinct_whites": 25,
      "distinct_specials": 5
     },
     "cluster_raw": {
-     "any_prize": 0.0438,
+     "any_prize": 0.0437,
      "distinct_whites": 8,
      "distinct_specials": 1
     }
@@ -2050,7 +2050,7 @@
     "white_used": true,
     "special_used": true,
     "disjoint": true,
-    "crowd_mean": 0.691
+    "crowd_mean": 0.718
    },
    "value": {
     "available": true,
@@ -2062,15 +2062,7 @@
     "tickets": [
      {
       "per_dollar": 0.259,
-      "share": 0.9872
-     },
-     {
-      "per_dollar": 0.259,
-      "share": 0.9865
-     },
-     {
-      "per_dollar": 0.259,
-      "share": 0.988
+      "share": 0.9861
      },
      {
       "per_dollar": 0.259,
@@ -2078,7 +2070,15 @@
      },
      {
       "per_dollar": 0.259,
-      "share": 0.9867
+      "share": 0.9865
+     },
+     {
+      "per_dollar": 0.259,
+      "share": 0.9869
+     },
+     {
+      "per_dollar": 0.259,
+      "share": 0.9863
      }
     ],
     "set_per_dollar": 0.259,
@@ -2096,28 +2096,28 @@
    }
   },
   "last_result": {
-   "draw_date": "2026-12-09",
+   "draw_date": "2026-12-12",
    "whites": [
-    11,
     19,
-    46,
-    47,
-    60
+    33,
+    51,
+    54,
+    55
    ],
-   "special": 5,
-   "scored_against_picks_from": "2026-12-10T04:00:14+00:00",
+   "special": 25,
+   "scored_against_picks_from": "2026-12-12T20:16:17+00:00",
    "tickets": [
     {
      "source": "recommended",
      "index": 0,
      "whites": [
-      27,
-      37,
-      51,
-      60,
-      67
+      33,
+      40,
+      52,
+      57,
+      64
      ],
-     "special": 19,
+     "special": 10,
      "white_hits": 1,
      "special_hit": false,
      "tier": null,
@@ -2127,14 +2127,14 @@
      "source": "recommended",
      "index": 1,
      "whites": [
-      44,
+      15,
       47,
-      52,
-      58,
-      69
+      48,
+      60,
+      68
      ],
-     "special": 21,
-     "white_hits": 1,
+     "special": 3,
+     "white_hits": 0,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2143,14 +2143,14 @@
      "source": "recommended",
      "index": 2,
      "whites": [
-      23,
-      46,
+      36,
+      43,
       53,
-      55,
+      62,
       65
      ],
-     "special": 25,
-     "white_hits": 1,
+     "special": 21,
+     "white_hits": 0,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2159,14 +2159,14 @@
      "source": "recommended",
      "index": 3,
      "whites": [
-      15,
-      38,
-      62,
-      63,
-      68
+      29,
+      49,
+      54,
+      56,
+      69
      ],
-     "special": 10,
-     "white_hits": 0,
+     "special": 26,
+     "white_hits": 1,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2175,11 +2175,11 @@
      "source": "recommended",
      "index": 4,
      "whites": [
-      31,
-      36,
-      41,
-      61,
-      66
+      32,
+      42,
+      46,
+      50,
+      63
      ],
      "special": 4,
      "white_hits": 0,
@@ -2191,14 +2191,14 @@
      "source": "cluster",
      "index": 0,
      "whites": [
-      17,
+      19,
       21,
       40,
       48,
       52
      ],
-     "special": 21,
-     "white_hits": 0,
+     "special": 4,
+     "white_hits": 1,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2207,14 +2207,14 @@
      "source": "cluster",
      "index": 1,
      "whites": [
-      17,
+      19,
       21,
       40,
       48,
       53
      ],
-     "special": 21,
-     "white_hits": 0,
+     "special": 4,
+     "white_hits": 1,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2223,14 +2223,14 @@
      "source": "cluster",
      "index": 2,
      "whites": [
-      17,
+      19,
       21,
       42,
       48,
       52
      ],
-     "special": 21,
-     "white_hits": 0,
+     "special": 4,
+     "white_hits": 1,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2239,14 +2239,14 @@
      "source": "cluster",
      "index": 3,
      "whites": [
-      17,
+      19,
       21,
       42,
       48,
       53
      ],
-     "special": 21,
-     "white_hits": 0,
+     "special": 4,
+     "white_hits": 1,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2255,14 +2255,14 @@
      "source": "cluster",
      "index": 4,
      "whites": [
-      17,
+      19,
       21,
       44,
       48,
       52
      ],
-     "special": 21,
-     "white_hits": 0,
+     "special": 4,
+     "white_hits": 1,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -2278,6 +2278,188 @@
    "significant": false
   },
   "ledger": [
+   {
+    "draw_date": "2026-12-12",
+    "whites": [
+     19,
+     33,
+     51,
+     54,
+     55
+    ],
+    "special": 25,
+    "scored_against_picks_from": "2026-12-12T20:16:17+00:00",
+    "tickets": [
+     {
+      "source": "recommended",
+      "index": 0,
+      "whites": [
+       33,
+       40,
+       52,
+       57,
+       64
+      ],
+      "special": 10,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 1,
+      "whites": [
+       15,
+       47,
+       48,
+       60,
+       68
+      ],
+      "special": 3,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 2,
+      "whites": [
+       36,
+       43,
+       53,
+       62,
+       65
+      ],
+      "special": 21,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 3,
+      "whites": [
+       29,
+       49,
+       54,
+       56,
+       69
+      ],
+      "special": 26,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 4,
+      "whites": [
+       32,
+       42,
+       46,
+       50,
+       63
+      ],
+      "special": 4,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "cluster",
+      "index": 0,
+      "whites": [
+       19,
+       21,
+       40,
+       48,
+       52
+      ],
+      "special": 4,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "cluster",
+      "index": 1,
+      "whites": [
+       19,
+       21,
+       40,
+       48,
+       53
+      ],
+      "special": 4,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "cluster",
+      "index": 2,
+      "whites": [
+       19,
+       21,
+       42,
+       48,
+       52
+      ],
+      "special": 4,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "cluster",
+      "index": 3,
+      "whites": [
+       19,
+       21,
+       42,
+       48,
+       53
+      ],
+      "special": 4,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "cluster",
+      "index": 4,
+      "whites": [
+       19,
+       21,
+       44,
+       48,
+       52
+      ],
+      "special": 4,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     }
+    ],
+    "best": {
+     "tier": null,
+     "source": "recommended",
+     "ticket": 0,
+     "white_hits": 1,
+     "special_hit": false
+    },
+    "significant": false
+   },
    {
     "draw_date": "2026-12-09",
     "whites": [
@@ -11120,28 +11302,28 @@
   "special_max": 27,
   "odds": 41416353,
   "latest": {
-   "date": "2026-12-09",
+   "date": "2026-12-12",
    "whites": [
     1,
-    12,
-    25,
-    32,
-    43
+    6,
+    8,
+    20,
+    46
    ],
-   "special": 10
+   "special": 23
   },
   "stats": {
-   "draws": 1594,
+   "draws": 1595,
    "first_date": "2011-08-31",
-   "last_date": "2026-12-09",
+   "last_date": "2026-12-12",
    "white_hot": [
     [
      8,
-     198
+     199
     ],
     [
      1,
-     196
+     197
     ],
     [
      4,
@@ -11229,7 +11411,7 @@
     ],
     [
      23,
-     65
+     66
     ],
     [
      4,
@@ -11263,111 +11445,111 @@
     ]
    ],
    "chi2_white": {
-    "stat": 48.9,
+    "stat": 49.6,
     "df": 46,
-    "p": 0.3558,
+    "p": 0.33,
     "uniform": true
    },
    "chi2_special": {
-    "stat": 25.1,
+    "stat": 25.3,
     "df": 26,
-    "p": 0.5161,
+    "p": 0.5046,
     "uniform": true
    }
   },
   "picks": [
    {
     "whites": [
-     15,
-     33,
-     38,
-     45,
-     46
-    ],
-    "special": 1
-   },
-   {
-    "whites": [
-     6,
-     23,
-     24,
-     27,
-     37
-    ],
-    "special": 18
-   },
-   {
-    "whites": [
+     4,
+     12,
      17,
-     36,
-     38,
+     40,
+     47
+    ],
+    "special": 17
+   },
+   {
+    "whites": [
+     7,
+     10,
+     12,
+     24,
+     40
+    ],
+    "special": 25
+   },
+   {
+    "whites": [
+     1,
+     2,
+     8,
+     25,
+     38
+    ],
+    "special": 23
+   },
+   {
+    "whites": [
+     4,
+     22,
+     41,
      45,
      47
     ],
-    "special": 19
+    "special": 4
    },
    {
     "whites": [
-     5,
-     20,
-     28,
-     35,
-     45
-    ],
-    "special": 21
-   },
-   {
-    "whites": [
-     3,
+     4,
+     6,
      16,
-     22,
-     31,
-     38
+     33,
+     36
     ],
-    "special": 11
+    "special": 12
    }
   ],
   "frame": {
    "white": {
-    "frames": 1594,
-    "expected": 169.57,
+    "frames": 1595,
+    "expected": 169.68,
     "sd": 12.31,
-    "z_crit": 3.28,
+    "z_crit": 3.23,
     "band2": [
-     145.0,
-     194.2
+     145.1,
+     194.3
     ],
     "bandfw": [
-     129.1,
-     210.0
+     130.0,
+     209.4
     ],
     "chi2": {
-     "stat": 48.9,
+     "stat": 49.6,
      "df": 46,
-     "p": 0.3558
+     "p": 0.33
     },
     "persistence": {
-     "r": -0.081,
-     "p": 0.703,
+     "r": -0.08,
+     "p": 0.708,
      "halves": [
       797,
-      797
+      798
      ],
-     "r_interleaved": -0.006,
-     "p_interleaved": 0.518,
+     "r_interleaved": 0.002,
+     "p_interleaved": 0.504,
      "fixed_pattern": false
     },
-    "min_detectable_bias": 0.238,
-    "frames_for_10pct": 9059,
+    "min_detectable_bias": 0.234,
+    "frames_for_10pct": 8737,
     "balls": [
      {
       "n": 1,
-      "count": 196,
-      "z": 2.15,
+      "count": 197,
+      "z": 2.22,
       "z_h1": 0.14,
-      "z_h2": 2.9,
-      "fw_p": 0.801,
-      "rate_ratio": 1.156,
+      "z_h2": 3.0,
+      "fw_p": 0.736,
+      "rate_ratio": 1.161,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11375,11 +11557,11 @@
      {
       "n": 2,
       "count": 183,
-      "z": 1.09,
+      "z": 1.08,
       "z_h1": 0.02,
-      "z_h2": 1.52,
+      "z_h2": 1.5,
       "fw_p": 1.0,
-      "rate_ratio": 1.079,
+      "rate_ratio": 1.078,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11387,11 +11569,11 @@
      {
       "n": 3,
       "count": 176,
-      "z": 0.52,
+      "z": 0.51,
       "z_h1": 0.14,
-      "z_h2": 0.6,
+      "z_h2": 0.59,
       "fw_p": 1.0,
-      "rate_ratio": 1.038,
+      "rate_ratio": 1.037,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11399,11 +11581,11 @@
      {
       "n": 4,
       "count": 194,
-      "z": 1.98,
+      "z": 1.97,
       "z_h1": 0.71,
-      "z_h2": 2.09,
-      "fw_p": 0.907,
-      "rate_ratio": 1.144,
+      "z_h2": 2.08,
+      "fw_p": 0.925,
+      "rate_ratio": 1.143,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11411,23 +11593,23 @@
      {
       "n": 5,
       "count": 155,
-      "z": -1.18,
+      "z": -1.19,
       "z_h1": -1.35,
-      "z_h2": -0.32,
+      "z_h2": -0.33,
       "fw_p": 1.0,
-      "rate_ratio": 0.914,
+      "rate_ratio": 0.913,
       "stands_out": false,
       "persistent": false,
       "pixel": null
      },
      {
       "n": 6,
-      "count": 178,
-      "z": 0.68,
+      "count": 179,
+      "z": 0.76,
       "z_h1": -0.09,
-      "z_h2": 1.06,
+      "z_h2": 1.16,
       "fw_p": 1.0,
-      "rate_ratio": 1.05,
+      "rate_ratio": 1.055,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11435,23 +11617,23 @@
      {
       "n": 7,
       "count": 187,
-      "z": 1.42,
+      "z": 1.41,
       "z_h1": 0.14,
-      "z_h2": 1.86,
+      "z_h2": 1.85,
       "fw_p": 1.0,
-      "rate_ratio": 1.103,
+      "rate_ratio": 1.102,
       "stands_out": false,
       "persistent": false,
       "pixel": null
      },
      {
       "n": 8,
-      "count": 198,
-      "z": 2.31,
+      "count": 199,
+      "z": 2.38,
       "z_h1": 0.37,
-      "z_h2": 2.9,
-      "fw_p": 0.658,
-      "rate_ratio": 1.168,
+      "z_h2": 3.0,
+      "fw_p": 0.589,
+      "rate_ratio": 1.173,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11461,7 +11643,7 @@
       "count": 161,
       "z": -0.7,
       "z_h1": -0.66,
-      "z_h2": -0.32,
+      "z_h2": -0.33,
       "fw_p": 1.0,
       "rate_ratio": 0.949,
       "stands_out": false,
@@ -11471,9 +11653,9 @@
      {
       "n": 10,
       "count": 171,
-      "z": 0.12,
+      "z": 0.11,
       "z_h1": -0.89,
-      "z_h2": 1.06,
+      "z_h2": 1.05,
       "fw_p": 1.0,
       "rate_ratio": 1.008,
       "stands_out": false,
@@ -11483,9 +11665,9 @@
      {
       "n": 11,
       "count": 164,
-      "z": -0.45,
+      "z": -0.46,
       "z_h1": -0.21,
-      "z_h2": -0.44,
+      "z_h2": -0.45,
       "fw_p": 1.0,
       "rate_ratio": 0.967,
       "stands_out": false,
@@ -11495,11 +11677,11 @@
      {
       "n": 12,
       "count": 183,
-      "z": 1.09,
+      "z": 1.08,
       "z_h1": 0.14,
-      "z_h2": 1.4,
+      "z_h2": 1.39,
       "fw_p": 1.0,
-      "rate_ratio": 1.079,
+      "rate_ratio": 1.078,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11507,9 +11689,9 @@
      {
       "n": 13,
       "count": 181,
-      "z": 0.93,
+      "z": 0.92,
       "z_h1": -0.66,
-      "z_h2": 1.98,
+      "z_h2": 1.96,
       "fw_p": 1.0,
       "rate_ratio": 1.067,
       "stands_out": false,
@@ -11519,9 +11701,9 @@
      {
       "n": 14,
       "count": 164,
-      "z": -0.45,
+      "z": -0.46,
       "z_h1": -0.78,
-      "z_h2": 0.14,
+      "z_h2": 0.13,
       "fw_p": 1.0,
       "rate_ratio": 0.967,
       "stands_out": false,
@@ -11531,11 +11713,11 @@
      {
       "n": 15,
       "count": 177,
-      "z": 0.6,
+      "z": 0.59,
       "z_h1": 2.55,
-      "z_h2": -1.7,
+      "z_h2": -1.71,
       "fw_p": 1.0,
-      "rate_ratio": 1.044,
+      "rate_ratio": 1.043,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11543,11 +11725,11 @@
      {
       "n": 16,
       "count": 175,
-      "z": 0.44,
+      "z": 0.43,
       "z_h1": 0.25,
-      "z_h2": 0.37,
+      "z_h2": 0.36,
       "fw_p": 1.0,
-      "rate_ratio": 1.032,
+      "rate_ratio": 1.031,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11555,11 +11737,11 @@
      {
       "n": 17,
       "count": 157,
-      "z": -1.02,
+      "z": -1.03,
       "z_h1": -1.58,
-      "z_h2": 0.14,
+      "z_h2": 0.13,
       "fw_p": 1.0,
-      "rate_ratio": 0.926,
+      "rate_ratio": 0.925,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11567,11 +11749,11 @@
      {
       "n": 18,
       "count": 159,
-      "z": -0.86,
+      "z": -0.87,
       "z_h1": -0.32,
-      "z_h2": -0.89,
+      "z_h2": -0.91,
       "fw_p": 1.0,
-      "rate_ratio": 0.938,
+      "rate_ratio": 0.937,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11579,23 +11761,23 @@
      {
       "n": 19,
       "count": 155,
-      "z": -1.18,
+      "z": -1.19,
       "z_h1": -0.89,
-      "z_h2": -0.78,
+      "z_h2": -0.79,
       "fw_p": 1.0,
-      "rate_ratio": 0.914,
+      "rate_ratio": 0.913,
       "stands_out": false,
       "persistent": false,
       "pixel": null
      },
      {
       "n": 20,
-      "count": 165,
-      "z": -0.37,
+      "count": 166,
+      "z": -0.3,
       "z_h1": -0.78,
-      "z_h2": 0.25,
+      "z_h2": 0.36,
       "fw_p": 1.0,
-      "rate_ratio": 0.973,
+      "rate_ratio": 0.978,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11603,11 +11785,11 @@
      {
       "n": 21,
       "count": 175,
-      "z": 0.44,
+      "z": 0.43,
       "z_h1": -0.09,
-      "z_h2": 0.71,
+      "z_h2": 0.7,
       "fw_p": 1.0,
-      "rate_ratio": 1.032,
+      "rate_ratio": 1.031,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11615,11 +11797,11 @@
      {
       "n": 22,
       "count": 187,
-      "z": 1.42,
+      "z": 1.41,
       "z_h1": 1.75,
-      "z_h2": 0.25,
+      "z_h2": 0.24,
       "fw_p": 1.0,
-      "rate_ratio": 1.103,
+      "rate_ratio": 1.102,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11627,11 +11809,11 @@
      {
       "n": 23,
       "count": 150,
-      "z": -1.59,
+      "z": -1.6,
       "z_h1": -1.01,
-      "z_h2": -1.24,
-      "fw_p": 0.998,
-      "rate_ratio": 0.885,
+      "z_h2": -1.25,
+      "fw_p": 0.997,
+      "rate_ratio": 0.884,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11639,11 +11821,11 @@
      {
       "n": 24,
       "count": 156,
-      "z": -1.1,
+      "z": -1.11,
       "z_h1": 0.25,
-      "z_h2": -1.81,
+      "z_h2": -1.82,
       "fw_p": 1.0,
-      "rate_ratio": 0.92,
+      "rate_ratio": 0.919,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11651,11 +11833,11 @@
      {
       "n": 25,
       "count": 175,
-      "z": 0.44,
+      "z": 0.43,
       "z_h1": 1.75,
-      "z_h2": -1.12,
+      "z_h2": -1.14,
       "fw_p": 1.0,
-      "rate_ratio": 1.032,
+      "rate_ratio": 1.031,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11663,10 +11845,10 @@
      {
       "n": 26,
       "count": 141,
-      "z": -2.32,
+      "z": -2.33,
       "z_h1": -1.47,
-      "z_h2": -1.81,
-      "fw_p": 0.612,
+      "z_h2": -1.82,
+      "fw_p": 0.622,
       "rate_ratio": 0.831,
       "stands_out": false,
       "persistent": false,
@@ -11675,11 +11857,11 @@
      {
       "n": 27,
       "count": 169,
-      "z": -0.05,
+      "z": -0.06,
       "z_h1": -0.55,
-      "z_h2": 0.48,
+      "z_h2": 0.47,
       "fw_p": 1.0,
-      "rate_ratio": 0.997,
+      "rate_ratio": 0.996,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11687,11 +11869,11 @@
      {
       "n": 28,
       "count": 159,
-      "z": -0.86,
+      "z": -0.87,
       "z_h1": -0.32,
-      "z_h2": -0.89,
+      "z_h2": -0.91,
       "fw_p": 1.0,
-      "rate_ratio": 0.938,
+      "rate_ratio": 0.937,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11699,11 +11881,11 @@
      {
       "n": 29,
       "count": 150,
-      "z": -1.59,
+      "z": -1.6,
       "z_h1": -0.21,
-      "z_h2": -2.04,
-      "fw_p": 0.998,
-      "rate_ratio": 0.885,
+      "z_h2": -2.05,
+      "fw_p": 0.997,
+      "rate_ratio": 0.884,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11711,11 +11893,11 @@
      {
       "n": 30,
       "count": 169,
-      "z": -0.05,
+      "z": -0.06,
       "z_h1": -0.55,
-      "z_h2": 0.48,
+      "z_h2": 0.47,
       "fw_p": 1.0,
-      "rate_ratio": 0.997,
+      "rate_ratio": 0.996,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11725,8 +11907,8 @@
       "count": 145,
       "z": -2.0,
       "z_h1": 0.02,
-      "z_h2": -2.85,
-      "fw_p": 0.88,
+      "z_h2": -2.86,
+      "fw_p": 0.896,
       "rate_ratio": 0.855,
       "stands_out": false,
       "persistent": false,
@@ -11735,11 +11917,11 @@
      {
       "n": 32,
       "count": 179,
-      "z": 0.77,
+      "z": 0.76,
       "z_h1": 1.86,
-      "z_h2": -0.78,
+      "z_h2": -0.79,
       "fw_p": 1.0,
-      "rate_ratio": 1.056,
+      "rate_ratio": 1.055,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11747,9 +11929,9 @@
      {
       "n": 33,
       "count": 181,
-      "z": 0.93,
+      "z": 0.92,
       "z_h1": 1.29,
-      "z_h2": 0.02,
+      "z_h2": 0.01,
       "fw_p": 1.0,
       "rate_ratio": 1.067,
       "stands_out": false,
@@ -11759,11 +11941,11 @@
      {
       "n": 34,
       "count": 175,
-      "z": 0.44,
+      "z": 0.43,
       "z_h1": 1.06,
-      "z_h2": -0.44,
+      "z_h2": -0.45,
       "fw_p": 1.0,
-      "rate_ratio": 1.032,
+      "rate_ratio": 1.031,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11771,11 +11953,11 @@
      {
       "n": 35,
       "count": 157,
-      "z": -1.02,
+      "z": -1.03,
       "z_h1": -1.35,
-      "z_h2": -0.09,
+      "z_h2": -0.1,
       "fw_p": 1.0,
-      "rate_ratio": 0.926,
+      "rate_ratio": 0.925,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11785,9 +11967,9 @@
       "count": 170,
       "z": 0.03,
       "z_h1": 0.94,
-      "z_h2": -0.89,
+      "z_h2": -0.91,
       "fw_p": 1.0,
-      "rate_ratio": 1.003,
+      "rate_ratio": 1.002,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11797,9 +11979,9 @@
       "count": 178,
       "z": 0.68,
       "z_h1": 0.94,
-      "z_h2": 0.02,
+      "z_h2": 0.01,
       "fw_p": 1.0,
-      "rate_ratio": 1.05,
+      "rate_ratio": 1.049,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11807,9 +11989,9 @@
      {
       "n": 38,
       "count": 172,
-      "z": 0.2,
+      "z": 0.19,
       "z_h1": -0.21,
-      "z_h2": 0.48,
+      "z_h2": 0.47,
       "fw_p": 1.0,
       "rate_ratio": 1.014,
       "stands_out": false,
@@ -11819,11 +12001,11 @@
      {
       "n": 39,
       "count": 179,
-      "z": 0.77,
+      "z": 0.76,
       "z_h1": 0.14,
-      "z_h2": 0.94,
+      "z_h2": 0.93,
       "fw_p": 1.0,
-      "rate_ratio": 1.056,
+      "rate_ratio": 1.055,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11833,7 +12015,7 @@
       "count": 153,
       "z": -1.35,
       "z_h1": -1.24,
-      "z_h2": -0.66,
+      "z_h2": -0.68,
       "fw_p": 1.0,
       "rate_ratio": 0.902,
       "stands_out": false,
@@ -11843,11 +12025,11 @@
      {
       "n": 41,
       "count": 148,
-      "z": -1.75,
+      "z": -1.76,
       "z_h1": -1.24,
-      "z_h2": -1.24,
-      "fw_p": 0.975,
-      "rate_ratio": 0.873,
+      "z_h2": -1.25,
+      "fw_p": 0.981,
+      "rate_ratio": 0.872,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11857,9 +12039,9 @@
       "count": 178,
       "z": 0.68,
       "z_h1": -0.32,
-      "z_h2": 1.29,
+      "z_h2": 1.28,
       "fw_p": 1.0,
-      "rate_ratio": 1.05,
+      "rate_ratio": 1.049,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11867,9 +12049,9 @@
      {
       "n": 43,
       "count": 172,
-      "z": 0.2,
+      "z": 0.19,
       "z_h1": -0.09,
-      "z_h2": 0.37,
+      "z_h2": 0.36,
       "fw_p": 1.0,
       "rate_ratio": 1.014,
       "stands_out": false,
@@ -11879,11 +12061,11 @@
      {
       "n": 44,
       "count": 174,
-      "z": 0.36,
+      "z": 0.35,
       "z_h1": 0.48,
-      "z_h2": 0.02,
+      "z_h2": 0.01,
       "fw_p": 1.0,
-      "rate_ratio": 1.026,
+      "rate_ratio": 1.025,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11891,23 +12073,23 @@
      {
       "n": 45,
       "count": 160,
-      "z": -0.78,
+      "z": -0.79,
       "z_h1": -0.21,
-      "z_h2": -0.89,
+      "z_h2": -0.91,
       "fw_p": 1.0,
-      "rate_ratio": 0.944,
+      "rate_ratio": 0.943,
       "stands_out": false,
       "persistent": false,
       "pixel": null
      },
      {
       "n": 46,
-      "count": 171,
-      "z": 0.12,
+      "count": 172,
+      "z": 0.19,
       "z_h1": 0.14,
-      "z_h2": 0.02,
+      "z_h2": 0.13,
       "fw_p": 1.0,
-      "rate_ratio": 1.008,
+      "rate_ratio": 1.014,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -11915,19 +12097,19 @@
      {
       "n": 47,
       "count": 168,
-      "z": -0.13,
+      "z": -0.14,
       "z_h1": 1.98,
-      "z_h2": -2.16,
+      "z_h2": -2.17,
       "fw_p": 1.0,
-      "rate_ratio": 0.991,
+      "rate_ratio": 0.99,
       "stands_out": false,
       "persistent": false,
       "pixel": null
      }
     ],
     "watchlist": [
-     26,
      8,
+     26,
      1,
      31,
      4
@@ -11936,36 +12118,36 @@
     "dead": []
    },
    "special": {
-    "frames": 1594,
-    "expected": 59.04,
+    "frames": 1595,
+    "expected": 59.07,
     "sd": 7.54,
-    "z_crit": 3.06,
+    "z_crit": 3.17,
     "band2": [
      44.0,
-     74.1
+     74.2
     ],
     "bandfw": [
-     36.0,
-     82.1
+     35.1,
+     83.0
     ],
     "chi2": {
-     "stat": 25.1,
+     "stat": 25.3,
      "df": 26,
-     "p": 0.5161
+     "p": 0.5046
     },
     "persistence": {
-     "r": -0.126,
-     "p": 0.745,
+     "r": -0.111,
+     "p": 0.726,
      "halves": [
       797,
-      797
+      798
      ],
-     "r_interleaved": -0.112,
-     "p_interleaved": 0.721,
+     "r_interleaved": -0.106,
+     "p_interleaved": 0.7,
      "fixed_pattern": false
     },
-    "min_detectable_bias": 0.39,
-    "frames_for_10pct": 24272,
+    "min_detectable_bias": 0.405,
+    "frames_for_10pct": 26165,
     "balls": [
      {
       "n": 1,
@@ -11982,9 +12164,9 @@
      {
       "n": 2,
       "count": 60,
-      "z": 0.13,
+      "z": 0.12,
       "z_h1": -0.1,
-      "z_h2": 0.28,
+      "z_h2": 0.27,
       "fw_p": 1.0,
       "rate_ratio": 1.016,
       "stands_out": false,
@@ -11994,11 +12176,11 @@
      {
       "n": 3,
       "count": 78,
-      "z": 2.52,
+      "z": 2.51,
       "z_h1": 1.22,
-      "z_h2": 2.34,
-      "fw_p": 0.333,
-      "rate_ratio": 1.321,
+      "z_h2": 2.33,
+      "fw_p": 0.32,
+      "rate_ratio": 1.32,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12006,11 +12188,11 @@
      {
       "n": 4,
       "count": 64,
-      "z": 0.66,
+      "z": 0.65,
       "z_h1": 0.09,
-      "z_h2": 0.84,
+      "z_h2": 0.83,
       "fw_p": 1.0,
-      "rate_ratio": 1.084,
+      "rate_ratio": 1.083,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12030,11 +12212,11 @@
      {
       "n": 6,
       "count": 64,
-      "z": 0.66,
+      "z": 0.65,
       "z_h1": 1.4,
-      "z_h2": -0.47,
+      "z_h2": -0.48,
       "fw_p": 1.0,
-      "rate_ratio": 1.084,
+      "rate_ratio": 1.083,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12042,9 +12224,9 @@
      {
       "n": 7,
       "count": 60,
-      "z": 0.13,
+      "z": 0.12,
       "z_h1": 0.47,
-      "z_h2": -0.28,
+      "z_h2": -0.29,
       "fw_p": 1.0,
       "rate_ratio": 1.016,
       "stands_out": false,
@@ -12058,7 +12240,7 @@
       "z_h1": -0.66,
       "z_h2": -0.1,
       "fw_p": 1.0,
-      "rate_ratio": 0.932,
+      "rate_ratio": 0.931,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12066,9 +12248,9 @@
      {
       "n": 9,
       "count": 59,
-      "z": -0.0,
+      "z": -0.01,
       "z_h1": -1.22,
-      "z_h2": 1.22,
+      "z_h2": 1.21,
       "fw_p": 1.0,
       "rate_ratio": 0.999,
       "stands_out": false,
@@ -12078,11 +12260,11 @@
      {
       "n": 10,
       "count": 64,
-      "z": 0.66,
+      "z": 0.65,
       "z_h1": 1.78,
       "z_h2": -0.85,
       "fw_p": 1.0,
-      "rate_ratio": 1.084,
+      "rate_ratio": 1.083,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12094,7 +12276,7 @@
       "z_h1": 0.09,
       "z_h2": -1.04,
       "fw_p": 1.0,
-      "rate_ratio": 0.915,
+      "rate_ratio": 0.914,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12102,11 +12284,11 @@
      {
       "n": 12,
       "count": 63,
-      "z": 0.53,
+      "z": 0.52,
       "z_h1": -0.1,
-      "z_h2": 0.84,
+      "z_h2": 0.83,
       "fw_p": 1.0,
-      "rate_ratio": 1.067,
+      "rate_ratio": 1.066,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12114,11 +12296,11 @@
      {
       "n": 13,
       "count": 56,
-      "z": -0.4,
+      "z": -0.41,
       "z_h1": -0.66,
-      "z_h2": 0.09,
+      "z_h2": 0.08,
       "fw_p": 1.0,
-      "rate_ratio": 0.949,
+      "rate_ratio": 0.948,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12126,11 +12308,11 @@
      {
       "n": 14,
       "count": 40,
-      "z": -2.52,
+      "z": -2.53,
       "z_h1": -2.72,
       "z_h2": -0.85,
-      "fw_p": 0.28,
-      "rate_ratio": 0.678,
+      "fw_p": 0.265,
+      "rate_ratio": 0.677,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12152,7 +12334,7 @@
       "count": 61,
       "z": 0.26,
       "z_h1": 0.09,
-      "z_h2": 0.28,
+      "z_h2": 0.27,
       "fw_p": 1.0,
       "rate_ratio": 1.033,
       "stands_out": false,
@@ -12164,7 +12346,7 @@
       "count": 57,
       "z": -0.27,
       "z_h1": -1.41,
-      "z_h2": 1.03,
+      "z_h2": 1.02,
       "fw_p": 1.0,
       "rate_ratio": 0.965,
       "stands_out": false,
@@ -12174,7 +12356,7 @@
      {
       "n": 18,
       "count": 60,
-      "z": 0.13,
+      "z": 0.12,
       "z_h1": 1.22,
       "z_h2": -1.04,
       "fw_p": 1.0,
@@ -12186,11 +12368,11 @@
      {
       "n": 19,
       "count": 52,
-      "z": -0.93,
+      "z": -0.94,
       "z_h1": -0.66,
-      "z_h2": -0.66,
+      "z_h2": -0.67,
       "fw_p": 1.0,
-      "rate_ratio": 0.881,
+      "rate_ratio": 0.88,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12202,7 +12384,7 @@
       "z_h1": -1.41,
       "z_h2": 0.65,
       "fw_p": 1.0,
-      "rate_ratio": 0.932,
+      "rate_ratio": 0.931,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12212,8 +12394,8 @@
       "count": 47,
       "z": -1.6,
       "z_h1": -1.6,
-      "z_h2": -0.66,
-      "fw_p": 0.949,
+      "z_h2": -0.67,
+      "fw_p": 0.959,
       "rate_ratio": 0.796,
       "stands_out": false,
       "persistent": false,
@@ -12222,9 +12404,9 @@
      {
       "n": 22,
       "count": 59,
-      "z": -0.0,
+      "z": -0.01,
       "z_h1": -0.28,
-      "z_h2": 0.28,
+      "z_h2": 0.27,
       "fw_p": 1.0,
       "rate_ratio": 0.999,
       "stands_out": false,
@@ -12233,12 +12415,12 @@
      },
      {
       "n": 23,
-      "count": 65,
-      "z": 0.79,
+      "count": 66,
+      "z": 0.92,
       "z_h1": 2.34,
-      "z_h2": -1.22,
+      "z_h2": -1.04,
       "fw_p": 1.0,
-      "rate_ratio": 1.101,
+      "rate_ratio": 1.117,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12246,10 +12428,10 @@
      {
       "n": 24,
       "count": 76,
-      "z": 2.25,
+      "z": 2.24,
       "z_h1": 2.72,
-      "z_h2": 0.47,
-      "fw_p": 0.548,
+      "z_h2": 0.46,
+      "fw_p": 0.549,
       "rate_ratio": 1.287,
       "stands_out": false,
       "persistent": false,
@@ -12258,11 +12440,11 @@
      {
       "n": 25,
       "count": 53,
-      "z": -0.8,
+      "z": -0.81,
       "z_h1": -0.47,
-      "z_h2": -0.66,
+      "z_h2": -0.67,
       "fw_p": 1.0,
-      "rate_ratio": 0.898,
+      "rate_ratio": 0.897,
       "stands_out": false,
       "persistent": false,
       "pixel": null
@@ -12286,15 +12468,15 @@
       "z_h1": -0.1,
       "z_h2": -0.85,
       "fw_p": 1.0,
-      "rate_ratio": 0.915,
+      "rate_ratio": 0.914,
       "stands_out": false,
       "persistent": false,
       "pixel": null
      }
     ],
     "watchlist": [
-     3,
      14,
+     3,
      24,
      21,
      19
@@ -12305,95 +12487,95 @@
    "recommendation": {
     "status": "clean",
     "headline": "Clean frame \u2014 no hot pixels. Don't favor or avoid any ball.",
-    "detail": "No ball clears the family-wise bar (|z| \u2265 3.28) and repeats in both halves. Every ball is equally likely, so the best play is screened random tickets with a different Mega on each \u2014 same expected value, ~5\u00d7 the chance of any Mega prize versus repeating one, and fewer split jackpots."
+    "detail": "No ball clears the family-wise bar (|z| \u2265 3.23) and repeats in both halves. Every ball is equally likely, so the best play is screened random tickets with a different Mega on each \u2014 same expected value, ~5\u00d7 the chance of any Mega prize versus repeating one, and fewer split jackpots."
    },
    "tickets": [
     {
      "whites": [
-      22,
-      24,
-      27,
-      37,
-      38
-     ],
-     "special": 18
-    },
-    {
-     "whites": [
       1,
-      14,
-      30,
-      34,
+      19,
+      20,
+      26,
       40
      ],
      "special": 12
     },
     {
      "whites": [
-      12,
-      17,
-      25,
-      28,
-      47
-     ],
-     "special": 5
-    },
-    {
-     "whites": [
-      11,
-      30,
-      32,
-      39,
-      45
-     ],
-     "special": 11
-    },
-    {
-     "whites": [
+      13,
       16,
-      21,
-      24,
+      22,
       45,
       46
      ],
-     "special": 7
+     "special": 21
+    },
+    {
+     "whites": [
+      15,
+      27,
+      33,
+      41,
+      42
+     ],
+     "special": 18
+    },
+    {
+     "whites": [
+      2,
+      14,
+      16,
+      19,
+      40
+     ],
+     "special": 1
+    },
+    {
+     "whites": [
+      5,
+      15,
+      34,
+      42,
+      46
+     ],
+     "special": 26
     }
    ],
    "sims": 2000
   },
   "crowd": {
    "available": true,
-   "draws": 115,
+   "draws": 116,
    "first_date": "2025-11-05",
-   "last_date": "2026-12-09",
+   "last_date": "2026-12-12",
    "alpha": 0.01,
    "min_oos": 50,
    "white": {
     "ratio": [
-     1.033,
+     1.032,
      1.021,
      1.096,
      1.059,
      1.093,
-     1.061,
+     1.06,
      1.108,
      1.088,
      1.076,
      1.057,
      1.081,
-     1.059,
+     1.058,
      1.001,
      1.006,
      1.032,
      1.013,
      1.024,
-     0.983,
+     0.984,
      1.008,
-     1.013,
+     1.011,
      1.017,
      1.021,
-     1.023,
-     0.985,
+     1.024,
+     0.986,
      0.991,
      1.0,
      1.033,
@@ -12406,24 +12588,24 @@
      0.934,
      0.963,
      0.953,
-     0.93,
-     0.915,
+     0.931,
+     0.916,
      0.959,
-     0.93,
+     0.931,
      0.937,
      0.92,
      0.922,
-     0.932,
+     0.933,
      0.934,
      0.933,
      0.962
     ],
     "ridge": 3.0,
     "oos": {
-     "draws": 75,
-     "r": 0.837,
+     "draws": 76,
+     "r": 0.839,
      "p": 0.0,
-     "skill": 0.696
+     "skill": 0.7
     },
     "gate_open": true,
     "least": [
@@ -12454,9 +12636,9 @@
      0.978,
      0.988,
      0.984,
-     1.085,
+     1.084,
      1.002,
-     1.109,
+     1.108,
      1.037,
      1.035,
      1.023,
@@ -12465,14 +12647,14 @@
      1.077,
      1.0,
      0.994,
-     0.944,
+     0.945,
      1.0,
      1.012,
      0.971,
      0.987,
      0.942,
      0.994,
-     0.974,
+     0.991,
      0.934,
      0.976,
      0.938,
@@ -12508,8 +12690,8 @@
      1
     ],
     "oos": {
-     "draws": 115,
-     "r": 0.583,
+     "draws": 116,
+     "r": 0.576,
      "p": 0.0005
     },
     "gate_open": true
@@ -12527,9 +12709,9 @@
       },
       {
        "label": "middle third",
-       "draws": 39,
+       "draws": 40,
        "index": 1.0,
-       "prize": 96.0
+       "prize": 95.8
       },
       {
        "label": "most crowded third",
@@ -12550,15 +12732,15 @@
       },
       {
        "label": "middle third",
-       "draws": 25,
+       "draws": 26,
        "index": 1.002,
-       "prize": 97.5
+       "prize": 97.2
       },
       {
        "label": "most crowded third",
        "draws": 25,
-       "index": 1.021,
-       "prize": 89.9
+       "index": 1.022,
+       "prize": 89.8
       }
      ]
     }
@@ -12569,58 +12751,58 @@
    "tickets": [
     {
      "whites": [
-      15,
-      22,
-      37,
+      19,
+      20,
+      30,
       42,
       43
      ],
-     "special": 16,
-     "crowd": 0.769
-    },
-    {
-     "whites": [
-      19,
-      30,
-      35,
-      40,
-      44
-     ],
      "special": 27,
-     "crowd": 0.783
+     "crowd": 0.811
     },
     {
      "whites": [
-      24,
-      31,
-      32,
-      33,
-      38
+      12,
+      34,
+      40,
+      44,
+      45
      ],
      "special": 26,
-     "crowd": 0.741
+     "crowd": 0.728
     },
     {
      "whites": [
-      21,
-      25,
-      34,
-      36,
-      41
+      22,
+      29,
+      35,
+      37,
+      38
      ],
-     "special": 21,
-     "crowd": 0.774
+     "special": 1,
+     "crowd": 0.791
     },
     {
      "whites": [
       13,
       39,
-      45,
+      41,
       46,
       47
      ],
+     "special": 2,
+     "crowd": 0.77
+    },
+    {
+     "whites": [
+      18,
+      25,
+      31,
+      32,
+      36
+     ],
      "special": 19,
-     "crowd": 0.76
+     "crowd": 0.794
     }
    ],
    "pixels": {
@@ -12631,7 +12813,7 @@
    },
    "compare": {
     "recommended": {
-     "any_prize": 0.2093,
+     "any_prize": 0.2084,
      "distinct_whites": 25,
      "distinct_specials": 5
     }
@@ -12640,40 +12822,40 @@
     "white_used": true,
     "special_used": true,
     "disjoint": true,
-    "crowd_mean": 0.765
+    "crowd_mean": 0.779
    },
    "value": {
     "available": true,
-    "jackpot_next": 22000000.0,
-    "cash_next": 11000000,
-    "tickets_next": 2268000.0,
-    "avg_per_dollar": 0.333,
-    "avg_share": 0.9731,
+    "jackpot_next": 23000000.0,
+    "cash_next": 11500000,
+    "tickets_next": 2291000.0,
+    "avg_per_dollar": 0.339,
+    "avg_share": 0.9728,
     "tickets": [
      {
-      "per_dollar": 0.334,
-      "share": 0.9792
+      "per_dollar": 0.34,
+      "share": 0.9779
      },
      {
-      "per_dollar": 0.334,
-      "share": 0.9789
+      "per_dollar": 0.34,
+      "share": 0.9801
      },
      {
-      "per_dollar": 0.334,
-      "share": 0.98
+      "per_dollar": 0.34,
+      "share": 0.9784
      },
      {
-      "per_dollar": 0.334,
-      "share": 0.9791
+      "per_dollar": 0.34,
+      "share": 0.979
      },
      {
-      "per_dollar": 0.334,
-      "share": 0.9795
+      "per_dollar": 0.34,
+      "share": 0.9784
      }
     ],
-    "set_per_dollar": 0.334,
-    "percentile": 0.442,
-    "history_draws": 95,
+    "set_per_dollar": 0.34,
+    "percentile": 0.469,
+    "history_draws": 96,
     "good_draw": false,
     "price": 1.0,
     "assumptions": {
@@ -12682,7 +12864,7 @@
      "federal_tax": 0.37,
      "tax_floor": 600
     },
-    "as_of": "2026-12-09"
+    "as_of": "2026-12-12"
    }
   },
   "order_note": "CA Lottery publishes SuperLotto numbers sorted; drawn order is not available from any official feed.",
@@ -12691,74 +12873,26 @@
    "reason": "Cluster method requires drawn order. CA conducts mechanical draws but publishes sorted numbers only \u2014 no stream archive or drawing videos exist. A CPRA records request for the official draw sequence is the remaining path."
   },
   "last_result": {
-   "draw_date": "2026-12-09",
+   "draw_date": "2026-12-12",
    "whites": [
     1,
-    12,
-    25,
-    32,
-    43
+    6,
+    8,
+    20,
+    46
    ],
-   "special": 10,
-   "scored_against_picks_from": "2026-12-10T04:00:14+00:00",
+   "special": 23,
+   "scored_against_picks_from": "2026-12-12T20:16:17+00:00",
    "tickets": [
     {
      "source": "recommended",
      "index": 0,
      "whites": [
-      13,
-      26,
-      29,
-      38,
-      46
-     ],
-     "special": 27,
-     "white_hits": 0,
-     "special_hit": false,
-     "tier": null,
-     "significant": false
-    },
-    {
-     "source": "recommended",
-     "index": 1,
-     "whites": [
-      20,
-      24,
-      35,
-      41,
-      42
-     ],
-     "special": 25,
-     "white_hits": 0,
-     "special_hit": false,
-     "tier": null,
-     "significant": false
-    },
-    {
-     "source": "recommended",
-     "index": 2,
-     "whites": [
-      14,
-      28,
+      15,
+      22,
       37,
-      43,
-      45
-     ],
-     "special": 21,
-     "white_hits": 1,
-     "special_hit": false,
-     "tier": null,
-     "significant": false
-    },
-    {
-     "source": "recommended",
-     "index": 3,
-     "whites": [
-      18,
-      34,
-      36,
-      40,
-      47
+      42,
+      43
      ],
      "special": 16,
      "white_hits": 0,
@@ -12768,15 +12902,63 @@
     },
     {
      "source": "recommended",
-     "index": 4,
+     "index": 1,
      "whites": [
-      15,
-      31,
-      32,
-      39,
+      19,
+      30,
+      35,
+      40,
       44
      ],
-     "special": 1,
+     "special": 27,
+     "white_hits": 0,
+     "special_hit": false,
+     "tier": null,
+     "significant": false
+    },
+    {
+     "source": "recommended",
+     "index": 2,
+     "whites": [
+      24,
+      31,
+      32,
+      33,
+      38
+     ],
+     "special": 26,
+     "white_hits": 0,
+     "special_hit": false,
+     "tier": null,
+     "significant": false
+    },
+    {
+     "source": "recommended",
+     "index": 3,
+     "whites": [
+      21,
+      25,
+      34,
+      36,
+      41
+     ],
+     "special": 21,
+     "white_hits": 0,
+     "special_hit": false,
+     "tier": null,
+     "significant": false
+    },
+    {
+     "source": "recommended",
+     "index": 4,
+     "whites": [
+      13,
+      39,
+      45,
+      46,
+      47
+     ],
+     "special": 19,
      "white_hits": 1,
      "special_hit": false,
      "tier": null,
@@ -12786,13 +12968,115 @@
    "best": {
     "tier": null,
     "source": "recommended",
-    "ticket": 2,
+    "ticket": 4,
     "white_hits": 1,
     "special_hit": false
    },
    "significant": false
   },
   "ledger": [
+   {
+    "draw_date": "2026-12-12",
+    "whites": [
+     1,
+     6,
+     8,
+     20,
+     46
+    ],
+    "special": 23,
+    "scored_against_picks_from": "2026-12-12T20:16:17+00:00",
+    "tickets": [
+     {
+      "source": "recommended",
+      "index": 0,
+      "whites": [
+       15,
+       22,
+       37,
+       42,
+       43
+      ],
+      "special": 16,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 1,
+      "whites": [
+       19,
+       30,
+       35,
+       40,
+       44
+      ],
+      "special": 27,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 2,
+      "whites": [
+       24,
+       31,
+       32,
+       33,
+       38
+      ],
+      "special": 26,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 3,
+      "whites": [
+       21,
+       25,
+       34,
+       36,
+       41
+      ],
+      "special": 21,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 4,
+      "whites": [
+       13,
+       39,
+       45,
+       46,
+       47
+      ],
+      "special": 19,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     }
+    ],
+    "best": {
+     "tier": null,
+     "source": "recommended",
+     "ticket": 4,
+     "white_hits": 1,
+     "special_hit": false
+    },
+    "significant": false
+   },
    {
     "draw_date": "2026-12-09",
     "whites": [
@@ -14916,65 +15200,65 @@
    "tickets": [
     {
      "whites": [
-      38,
-      42,
-      45,
-      52,
-      60
+      20,
+      40,
+      53,
+      57,
+      66
      ],
      "special": 5,
-     "crowd": 0.86
+     "crowd": 0.829
     },
     {
      "whites": [
-      29,
-      34,
-      50,
-      67,
+      32,
+      39,
+      55,
+      58,
+      65
+     ],
+     "special": 19,
+     "crowd": 0.822
+    },
+    {
+     "whites": [
+      43,
+      56,
+      61,
+      62,
       69
      ],
-     "special": 15,
-     "crowd": 0.681
+     "special": 24,
+     "crowd": 0.598
     },
     {
      "whites": [
-      27,
-      32,
-      58,
-      62,
-      64
-     ],
-     "special": 21,
-     "crowd": 0.764
-    },
-    {
-     "whites": [
-      23,
-      43,
-      53,
-      56,
-      70
-     ],
-     "special": 8,
-     "crowd": 0.801
-    },
-    {
-     "whites": [
-      28,
+      38,
       41,
-      48,
-      61,
+      46,
+      59,
       68
      ],
-     "special": 4,
-     "crowd": 0.813
+     "special": 21,
+     "crowd": 0.71
+    },
+    {
+     "whites": [
+      30,
+      34,
+      45,
+      67,
+      70
+     ],
+     "special": 22,
+     "crowd": 0.732
     }
    ],
    "crowd": {
     "white_used": true,
     "special_used": false,
     "disjoint": true,
-    "crowd_mean": 0.784
+    "crowd_mean": 0.738
    },
    "value": {
     "available": true,
@@ -14986,23 +15270,23 @@
     "tickets": [
      {
       "per_dollar": 0.107,
-      "share": 0.9803
+      "share": 0.981
      },
      {
       "per_dollar": 0.107,
-      "share": 0.9844
+      "share": 0.9812
      },
      {
       "per_dollar": 0.107,
-      "share": 0.9825
+      "share": 0.9863
      },
      {
       "per_dollar": 0.107,
-      "share": 0.9817
+      "share": 0.9837
      },
      {
       "per_dollar": 0.107,
-      "share": 0.9814
+      "share": 0.9832
      }
     ],
     "set_per_dollar": 0.107,
@@ -15335,32 +15619,32 @@
   "odds": 575757,
   "available": true,
   "latest": {
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "whites": [
-    3,
-    5,
-    14,
-    25,
-    31
+    7,
+    13,
+    27,
+    32,
+    37
    ],
    "special": null
   },
   "stats": {
-   "draws": 186,
+   "draws": 187,
    "first_date": "2026-06-09",
-   "last_date": "2026-12-11",
+   "last_date": "2026-12-12",
    "white_hot": [
     [
      27,
-     31
+     32
+    ],
+    [
+     13,
+     30
     ],
     [
      11,
      30
-    ],
-    [
-     13,
-     29
     ],
     [
      6,
@@ -15394,7 +15678,7 @@
    "white_cold": [
     [
      7,
-     16
+     17
     ],
     [
      20,
@@ -15434,9 +15718,9 @@
     ]
    ],
    "chi2_white": {
-    "stat": 20.3,
+    "stat": 20.6,
     "df": 38,
-    "p": 0.9915,
+    "p": 0.9902,
     "uniform": true
    }
   },
@@ -15445,51 +15729,51 @@
    "tickets": [
     {
      "whites": [
-      1,
-      17,
-      24,
-      26,
-      34
-     ],
-     "special": null
-    },
-    {
-     "whites": [
-      8,
+      6,
       11,
-      16,
-      19,
-      32
+      13,
+      25,
+      33
      ],
      "special": null
     },
     {
      "whites": [
-      5,
-      15,
+      10,
       18,
-      25,
-      39
+      21,
+      30,
+      36
      ],
      "special": null
     },
     {
      "whites": [
       4,
-      12,
-      30,
-      35,
-      38
+      15,
+      17,
+      20,
+      34
      ],
      "special": null
     },
     {
      "whites": [
-      6,
-      20,
-      22,
-      23,
-      33
+      14,
+      19,
+      27,
+      31,
+      39
+     ],
+     "special": null
+    },
+    {
+     "whites": [
+      1,
+      2,
+      5,
+      28,
+      32
      ],
      "special": null
     }
@@ -15497,28 +15781,28 @@
    "value": {
     "available": true,
     "plain": true,
-    "top_prize": 64679,
+    "top_prize": 64593,
     "tickets_next": 378000.0,
-    "avg_per_dollar": 0.417,
-    "set_per_dollar": 0.417,
+    "avg_per_dollar": 0.414,
+    "set_per_dollar": 0.414,
     "tickets": [
      {
-      "per_dollar": 0.417
+      "per_dollar": 0.414
      },
      {
-      "per_dollar": 0.417
+      "per_dollar": 0.414
      },
      {
-      "per_dollar": 0.417
+      "per_dollar": 0.414
      },
      {
-      "per_dollar": 0.417
+      "per_dollar": 0.414
      },
      {
-      "per_dollar": 0.417
+      "per_dollar": 0.414
      }
     ],
-    "percentile": 0.16,
+    "percentile": 0.15,
     "history_draws": 100,
     "good_draw": false,
     "price": 1.0,
@@ -15526,30 +15810,30 @@
      "federal_tax": 0.37,
      "tax_floor": 600
     },
-    "as_of": "2026-12-11"
+    "as_of": "2026-12-12"
    }
   },
   "last_result": {
-   "draw_date": "2026-12-11",
+   "draw_date": "2026-12-12",
    "whites": [
-    3,
-    5,
-    14,
-    25,
-    31
+    7,
+    13,
+    27,
+    32,
+    37
    ],
    "special": null,
-   "scored_against_picks_from": "2026-12-11T21:33:47+00:00",
+   "scored_against_picks_from": "2026-12-12T20:16:17+00:00",
    "tickets": [
     {
      "source": "recommended",
      "index": 0,
      "whites": [
       1,
-      11,
       17,
-      35,
-      38
+      24,
+      26,
+      34
      ],
      "special": null,
      "white_hits": 0,
@@ -15561,14 +15845,14 @@
      "source": "recommended",
      "index": 1,
      "whites": [
-      2,
+      8,
+      11,
+      16,
       19,
-      24,
-      30,
-      36
+      32
      ],
      "special": null,
-     "white_hits": 0,
+     "white_hits": 1,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -15578,13 +15862,13 @@
      "index": 2,
      "whites": [
       5,
-      7,
-      16,
-      32,
-      34
+      15,
+      18,
+      25,
+      39
      ],
      "special": null,
-     "white_hits": 1,
+     "white_hits": 0,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -15593,14 +15877,14 @@
      "source": "recommended",
      "index": 3,
      "whites": [
-      10,
-      21,
-      25,
-      27,
-      33
+      4,
+      12,
+      30,
+      35,
+      38
      ],
      "special": null,
-     "white_hits": 1,
+     "white_hits": 0,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -15610,13 +15894,13 @@
      "index": 4,
      "whites": [
       6,
-      9,
+      20,
       22,
-      31,
-      39
+      23,
+      33
      ],
      "special": null,
-     "white_hits": 1,
+     "white_hits": 0,
      "special_hit": false,
      "tier": null,
      "significant": false
@@ -15625,13 +15909,115 @@
    "best": {
     "tier": null,
     "source": "recommended",
-    "ticket": 2,
+    "ticket": 1,
     "white_hits": 1,
     "special_hit": false
    },
    "significant": false
   },
   "ledger": [
+   {
+    "draw_date": "2026-12-12",
+    "whites": [
+     7,
+     13,
+     27,
+     32,
+     37
+    ],
+    "special": null,
+    "scored_against_picks_from": "2026-12-12T20:16:17+00:00",
+    "tickets": [
+     {
+      "source": "recommended",
+      "index": 0,
+      "whites": [
+       1,
+       17,
+       24,
+       26,
+       34
+      ],
+      "special": null,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 1,
+      "whites": [
+       8,
+       11,
+       16,
+       19,
+       32
+      ],
+      "special": null,
+      "white_hits": 1,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 2,
+      "whites": [
+       5,
+       15,
+       18,
+       25,
+       39
+      ],
+      "special": null,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 3,
+      "whites": [
+       4,
+       12,
+       30,
+       35,
+       38
+      ],
+      "special": null,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     },
+     {
+      "source": "recommended",
+      "index": 4,
+      "whites": [
+       6,
+       20,
+       22,
+       23,
+       33
+      ],
+      "special": null,
+      "white_hits": 0,
+      "special_hit": false,
+      "tier": null,
+      "significant": false
+     }
+    ],
+    "best": {
+     "tier": null,
+     "source": "recommended",
+     "ticket": 1,
+     "white_hits": 1,
+     "special_hit": false
+    },
+    "significant": false
+   },
    {
     "draw_date": "2026-12-11",
     "whites": [
