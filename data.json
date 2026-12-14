@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T04:13:17+00:00",
+ "updated": "2026-12-14T21:47:33+00:00",
  "powerball": {
   "special_label": "Powerball",
   "white_max": 69,
@@ -172,53 +172,53 @@
   "picks": [
    {
     "whites": [
-     19,
-     51,
-     59,
-     62,
-     65
-    ],
-    "special": 20
-   },
-   {
-    "whites": [
-     13,
-     46,
-     53,
+     23,
+     29,
+     48,
      54,
-     63
+     58
     ],
     "special": 9
    },
    {
     "whites": [
-     30,
-     57,
-     60,
-     65,
-     67
+     5,
+     15,
+     18,
+     41,
+     53
     ],
-    "special": 25
+    "special": 20
    },
    {
     "whites": [
-     15,
-     23,
-     57,
-     59,
+     8,
+     24,
+     25,
+     39,
+     43
+    ],
+    "special": 18
+   },
+   {
+    "whites": [
+     11,
+     34,
+     38,
+     47,
      66
     ],
-    "special": 16
+    "special": 10
    },
    {
     "whites": [
-     24,
-     33,
-     35,
-     48,
-     67
+     1,
+     6,
+     29,
+     30,
+     43
     ],
-    "special": 6
+    "special": 15
    }
   ],
   "frame": {
@@ -1456,53 +1456,53 @@
    "tickets": [
     {
      "whites": [
-      5,
+      3,
+      4,
       23,
-      31,
-      67,
-      68
+      25,
+      54
      ],
-     "special": 22
-    },
-    {
-     "whites": [
-      19,
-      26,
-      34,
-      41,
-      61
-     ],
-     "special": 25
-    },
-    {
-     "whites": [
-      9,
-      45,
-      53,
-      59,
-      66
-     ],
-     "special": 16
-    },
-    {
-     "whites": [
-      35,
-      45,
-      62,
-      65,
-      68
-     ],
-     "special": 9
+     "special": 2
     },
     {
      "whites": [
       1,
-      7,
-      19,
-      30,
-      55
+      15,
+      21,
+      46,
+      59
      ],
-     "special": 10
+     "special": 21
+    },
+    {
+     "whites": [
+      4,
+      32,
+      43,
+      54,
+      66
+     ],
+     "special": 6
+    },
+    {
+     "whites": [
+      24,
+      35,
+      45,
+      57,
+      69
+     ],
+     "special": 26
+    },
+    {
+     "whites": [
+      7,
+      8,
+      13,
+      42,
+      57
+     ],
+     "special": 18
     }
    ],
    "sims": 2000
@@ -1945,58 +1945,58 @@
    "tickets": [
     {
      "whites": [
-      26,
-      42,
-      52,
-      57,
-      61
+      29,
+      34,
+      48,
+      50,
+      57
+     ],
+     "special": 3,
+     "crowd": 0.728
+    },
+    {
+     "whites": [
+      30,
+      39,
+      41,
+      51,
+      65
      ],
      "special": 26,
-     "crowd": 0.721
+     "crowd": 0.673
     },
     {
      "whites": [
-      32,
-      33,
-      38,
-      49,
-      64
-     ],
-     "special": 21,
-     "crowd": 0.706
-    },
-    {
-     "whites": [
-      37,
-      44,
-      62,
+      21,
+      35,
+      56,
       67,
       68
      ],
-     "special": 4,
-     "crowd": 0.633
-    },
-    {
-     "whites": [
-      20,
-      58,
-      60,
-      66,
-      69
-     ],
-     "special": 19,
-     "crowd": 0.689
+     "special": 21,
+     "crowd": 0.728
     },
     {
      "whites": [
       36,
-      41,
+      43,
       46,
-      48,
-      56
+      52,
+      69
      ],
      "special": 22,
-     "crowd": 0.704
+     "crowd": 0.702
+    },
+    {
+     "whites": [
+      17,
+      55,
+      58,
+      62,
+      66
+     ],
+     "special": 19,
+     "crowd": 0.695
     }
    ],
    "gate": {
@@ -2036,7 +2036,7 @@
    },
    "compare": {
     "recommended": {
-     "any_prize": 0.1983,
+     "any_prize": 0.1989,
      "distinct_whites": 25,
      "distinct_specials": 5
     },
@@ -2050,7 +2050,7 @@
     "white_used": true,
     "special_used": true,
     "disjoint": true,
-    "crowd_mean": 0.691
+    "crowd_mean": 0.705
    },
    "value": {
     "available": true,
@@ -2066,19 +2066,19 @@
      },
      {
       "per_dollar": 0.21,
-      "share": 0.9914
+      "share": 0.9918
      },
      {
       "per_dollar": 0.21,
-      "share": 0.9923
+      "share": 0.9912
+     },
+     {
+      "per_dollar": 0.21,
+      "share": 0.9915
      },
      {
       "per_dollar": 0.21,
       "share": 0.9916
-     },
-     {
-      "per_dollar": 0.21,
-      "share": 0.9914
      }
     ],
     "set_per_dollar": 0.21,
@@ -11460,53 +11460,53 @@
   "picks": [
    {
     "whites": [
+     12,
      25,
-     27,
-     33,
-     43,
-     44
+     31,
+     34,
+     37
     ],
-    "special": 9
+    "special": 22
    },
    {
     "whites": [
-     20,
-     21,
-     26,
-     30,
-     46
+     7,
+     22,
+     28,
+     36,
+     37
     ],
-    "special": 20
+    "special": 12
    },
    {
     "whites": [
-     15,
+     16,
      18,
      24,
-     33,
-     44
+     25,
+     33
     ],
-    "special": 2
+    "special": 4
    },
    {
     "whites": [
-     3,
-     19,
-     31,
-     42,
-     46
+     10,
+     21,
+     28,
+     30,
+     43
     ],
-    "special": 18
+    "special": 23
    },
    {
     "whites": [
-     5,
-     20,
-     35,
-     39,
-     47
+     17,
+     22,
+     24,
+     25,
+     45
     ],
-    "special": 18
+    "special": 21
    }
   ],
   "frame": {
@@ -12492,53 +12492,53 @@
    "tickets": [
     {
      "whites": [
-      10,
-      15,
-      20,
-      28,
-      47
+      3,
+      4,
+      23,
+      38,
+      45
      ],
-     "special": 14
+     "special": 24
     },
     {
      "whites": [
-      16,
-      18,
-      21,
-      32,
-      45
+      13,
+      17,
+      22,
+      24,
+      44
      ],
      "special": 16
     },
     {
      "whites": [
-      1,
-      18,
-      38,
-      45,
-      47
+      4,
+      12,
+      19,
+      26,
+      38
      ],
-     "special": 25
+     "special": 1
     },
     {
      "whites": [
-      11,
-      16,
-      18,
-      40,
-      45
+      4,
+      22,
+      30,
+      36,
+      41
      ],
-     "special": 27
+     "special": 17
     },
     {
      "whites": [
-      11,
-      13,
-      32,
-      34,
-      43
+      14,
+      23,
+      33,
+      44,
+      46
      ],
-     "special": 21
+     "special": 7
     }
    ],
    "sims": 2000
@@ -12751,58 +12751,58 @@
    "tickets": [
     {
      "whites": [
-      13,
-      33,
-      42,
-      43,
-      45
-     ],
-     "special": 1,
-     "crowd": 0.755
-    },
-    {
-     "whites": [
-      26,
-      27,
-      34,
+      20,
+      28,
       38,
-      47
-     ],
-     "special": 16,
-     "crowd": 0.79
-    },
-    {
-     "whites": [
-      29,
-      30,
-      31,
-      35,
-      39
-     ],
-     "special": 24,
-     "crowd": 0.766
-    },
-    {
-     "whites": [
-      14,
-      24,
-      32,
-      36,
-      41
+      39,
+      42
      ],
      "special": 19,
-     "crowd": 0.807
+     "crowd": 0.798
     },
     {
      "whites": [
-      17,
-      20,
+      1,
+      26,
       37,
       40,
+      43
+     ],
+     "special": 25,
+     "crowd": 0.792
+    },
+    {
+     "whites": [
+      2,
+      29,
+      31,
+      41,
       46
      ],
      "special": 2,
-     "crowd": 0.808
+     "crowd": 0.8
+    },
+    {
+     "whites": [
+      24,
+      33,
+      34,
+      36,
+      47
+     ],
+     "special": 1,
+     "crowd": 0.813
+    },
+    {
+     "whites": [
+      27,
+      30,
+      32,
+      44,
+      45
+     ],
+     "special": 21,
+     "crowd": 0.775
     }
    ],
    "pixels": {
@@ -12813,7 +12813,7 @@
    },
    "compare": {
     "recommended": {
-     "any_prize": 0.2087,
+     "any_prize": 0.2088,
      "distinct_whites": 25,
      "distinct_specials": 5
     }
@@ -12822,7 +12822,7 @@
     "white_used": true,
     "special_used": true,
     "disjoint": true,
-    "crowd_mean": 0.785
+    "crowd_mean": 0.796
    },
    "value": {
     "available": true,
@@ -12834,23 +12834,23 @@
     "tickets": [
      {
       "per_dollar": 0.34,
-      "share": 0.9794
+      "share": 0.9782
      },
      {
       "per_dollar": 0.34,
-      "share": 0.9785
+      "share": 0.9784
      },
      {
       "per_dollar": 0.34,
-      "share": 0.9791
+      "share": 0.9782
      },
      {
       "per_dollar": 0.34,
-      "share": 0.978
+      "share": 0.9778
      },
      {
       "per_dollar": 0.34,
-      "share": 0.978
+      "share": 0.9789
      }
     ],
     "set_per_dollar": 0.34,
@@ -15200,65 +15200,65 @@
    "tickets": [
     {
      "whites": [
-      26,
-      50,
-      55,
-      61,
-      70
+      35,
+      44,
+      54,
+      57,
+      62
      ],
-     "special": 7,
-     "crowd": 0.773
+     "special": 14,
+     "crowd": 0.576
     },
     {
      "whites": [
-      35,
-      37,
-      38,
-      59,
+      21,
+      46,
+      60,
+      63,
+      68
+     ],
+     "special": 21,
+     "crowd": 0.735
+    },
+    {
+     "whites": [
+      31,
+      48,
+      50,
+      53,
+      58
+     ],
+     "special": 10,
+     "crowd": 0.81
+    },
+    {
+     "whites": [
+      20,
+      40,
+      41,
+      61,
       69
      ],
      "special": 6,
-     "crowd": 0.812
+     "crowd": 0.781
     },
     {
      "whites": [
-      44,
-      46,
-      48,
-      57,
-      67
-     ],
-     "special": 12,
-     "crowd": 0.692
-    },
-    {
-     "whites": [
-      34,
-      45,
-      51,
+      16,
+      56,
+      59,
       64,
-      65
+      67
      ],
      "special": 8,
      "crowd": 0.733
-    },
-    {
-     "whites": [
-      30,
-      40,
-      56,
-      58,
-      63
-     ],
-     "special": 24,
-     "crowd": 0.757
     }
    ],
    "crowd": {
     "white_used": true,
     "special_used": false,
     "disjoint": true,
-    "crowd_mean": 0.753
+    "crowd_mean": 0.727
    },
    "value": {
     "available": true,
@@ -15270,15 +15270,7 @@
     "tickets": [
      {
       "per_dollar": 0.107,
-      "share": 0.9823
-     },
-     {
-      "per_dollar": 0.107,
-      "share": 0.9814
-     },
-     {
-      "per_dollar": 0.107,
-      "share": 0.9841
+      "share": 0.9868
      },
      {
       "per_dollar": 0.107,
@@ -15286,7 +15278,15 @@
      },
      {
       "per_dollar": 0.107,
-      "share": 0.9827
+      "share": 0.9815
+     },
+     {
+      "per_dollar": 0.107,
+      "share": 0.9821
+     },
+     {
+      "per_dollar": 0.107,
+      "share": 0.9832
      }
     ],
     "set_per_dollar": 0.107,
@@ -15729,51 +15729,51 @@
    "tickets": [
     {
      "whites": [
-      10,
-      16,
-      22,
-      34,
+      4,
+      12,
+      14,
+      35,
+      37
+     ],
+     "special": null
+    },
+    {
+     "whites": [
+      19,
+      21,
+      31,
+      33,
       36
      ],
      "special": null
     },
     {
      "whites": [
-      1,
-      9,
+      10,
+      13,
+      16,
       30,
-      35,
-      38
+      32
      ],
      "special": null
     },
     {
      "whites": [
-      17,
-      21,
-      23,
-      31,
+      5,
+      22,
+      27,
+      38,
       39
      ],
      "special": null
     },
     {
      "whites": [
-      6,
-      14,
-      18,
+      7,
       25,
-      33
-     ],
-     "special": null
-    },
-    {
-     "whites": [
-      4,
-      5,
-      11,
-      24,
-      32
+      26,
+      28,
+      34
      ],
      "special": null
     }
