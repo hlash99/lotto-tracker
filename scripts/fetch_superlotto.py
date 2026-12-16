@@ -20,6 +20,8 @@ import csv
 import json
 import ssl
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -39,10 +41,22 @@ def ssl_context():
     return ctx
 
 
-def get_json(url, ctx):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=60, context=ctx) as resp:
-        return json.load(resp)
+def get_json(url, ctx, attempts=4):
+    """GET url as JSON, retrying transient failures (the CA API sometimes
+    answers with an empty or HTML body instead of JSON)."""
+    for attempt in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60, context=ctx) as resp:
+                return json.load(resp)
+        except (json.JSONDecodeError, urllib.error.URLError, TimeoutError,
+                ConnectionError) as e:
+            if attempt == attempts:
+                raise
+            wait = 2 * attempt
+            print(f"  retry {attempt}/{attempts - 1} in {wait}s ({e.__class__.__name__}: {e})",
+                  file=sys.stderr)
+            time.sleep(wait)
 
 
 def parse_draw(draw):
@@ -81,11 +95,26 @@ def main():
     rows, skipped = [], 0
     ascending = 0
     for page in range(1, pages + 1):
-        data = first if page == 1 else get_json(API.format(page=page, size=PAGE_SIZE), ctx)
+        if page == 1:
+            data = first
+        else:
+            try:
+                data = get_json(API.format(page=page, size=PAGE_SIZE), ctx)
+            except Exception as e:
+                # Earlier pages already hold the newest draws and older history
+                # is kept in the CSV below, so a bad late page is not fatal.
+                print(f"  page {page}: failed after retries ({e}), stopping early",
+                      file=sys.stderr)
+                break
         if not data:
             print(f"  page {page}: null response, stopping early", file=sys.stderr)
             break
-        for draw in data.get("PreviousDraws") or []:
+        draws = data.get("PreviousDraws") or []
+        if not draws:
+            # The API only serves ~12 months; pages past that come back empty.
+            print(f"  page {page}: no draws, end of available history", file=sys.stderr)
+            break
+        for draw in draws:
             parsed = parse_draw(draw)
             if parsed is None:
                 skipped += 1
