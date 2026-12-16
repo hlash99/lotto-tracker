@@ -1477,6 +1477,53 @@ async function compareDraws(){
   target.innerHTML=`<div class="review-grid">${results.map(r=>r.html).join('')}</div><p class="note">${verdict} Two-sided binomial tests, cutoff 0.05 ÷ 7. These results do not change the picks.</p>`;
 }
 
+async function forecastPanel(){
+  const box=document.getElementById('forecast-test');
+  if(!box) return;
+  try{
+    const r=await fetch('data/research.json',{cache:'no-cache'});
+    if(!r.ok) throw Error('snapshot');
+    const {games,limit}=await r.json();
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
+    const names={powerball:'Powerball',superlotto:'SuperLotto Plus',megamillions:'Mega Millions',fantasy5:'Fantasy 5'};
+    const cash=v=>(v<0?'−':'')+'$'+Math.abs(v).toFixed(2);
+    const signed=v=>(v>0?'+':'')+cash(v);
+    const cards=Object.entries(names).map(([k,name])=>{
+      const g=games[k],p=g.payout,f=p.forward;
+      return `<div class="stat"><div class="k">${name}</div>
+        <div class="v">${cash(p.base)} → ${cash(p.screen)}</div>
+        <div class="s">At least ${5-p.cap} above 31 · ${p.draws} draws</div>
+        <div class="note">Estimated difference ${signed(p.screen-p.base)} per four-match win. Interval ${p.interval.map(signed).join(' to ')}.</div>
+        <div class="note">First half ${signed(p.halves[0])} · second ${signed(p.halves[1])}</div>
+        <div class="note">Forward check · ${f.n} draws${f.delta==null?'':' · '+signed(f.delta)}</div>
+        <div class="s">${p.first} to ${p.last}</div></div>`;
+    }).join('');
+    const rows=Object.entries(names).map(([k,name])=>{
+      const g=games[k],stale=g.next<today;
+      return `<details class="info"><summary>${name} · ${g.live} scored · ${stale?'awaiting refresh':g.next}</summary>
+      <p class="sub">History through ${g.through} · ${g.back} replays, ${g.expected} matches expected per rule. Forward expectation ${g.liveExpected}.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Rule</th><th>Replay</th><th>Adj. p</th><th>Forward</th><th>Evidence</th><th>Test numbers</th></tr></thead>
+      <tbody>${g.models.map(m=>`<tr><td>${m.rule}</td><td>${m.back}</td><td>${m.adjusted.toFixed(3)}</td><td>${m.hits}</td><td>${m.e.toFixed(2)}×</td><td style="white-space:nowrap">${stale?'—':m.pick.join(' · ')}</td></tr>`).join('')}</tbody></table></div></details>`;
+    }).join('');
+    const flag=Object.values(games).some(g=>g.models.some(m=>m.e>=limit));
+    const f5=games.fantasy5;
+    box.innerHTML=`<h3>California four-match payouts</h3>
+    <p class="sub">Average published prize → estimate for tickets with fewer birthday numbers. Exactly four main matches, missing the special ball where applicable. This measures prize sharing. It does not predict a win.</p>
+    <div class="review-grid">${cards}</div>
+    ${f5.screened&&f5.next>=today?`<h3>Fantasy 5 · payout experiment · ${f5.next}</h3>
+    <div class="ticket">${ballRow(f5.screened,null,'var(--f5)',true)}</div>
+    <p class="sub">A random line with at least two numbers above 31. The estimated difference for this prize tier averages ${f5.payout.cents.toFixed(2)}¢ per ticket before tax. This is a research example, separate from the five recommended lines.</p>`:''}
+    <details class="info"><summary>How the payout comparison works</summary><p class="note">Each result is weighted by the fraction of possible four-match tickets passing the screen, counting all five omitted balls and every replacement. The screen allows at most the whole-number part of 5 × 31 ÷ pool size in the birthday range. Approximate 98.75% intervals resample weeks 5,000 times. Exploratory estimates use published payouts, ignore the effect of an additional winner and exclude other prize tiers. Forward checks use only new draws with recorded forecasts.</p></details>
+    <h3>Can a rule predict the next five main numbers?</h3>
+    <p class="sub">${flag?'A rule crossed the review threshold. Independent confirmation is still needed.':'No rule has crossed the forward evidence threshold.'} Each rule records five numbers before the draw. Scores count individual matches. Experimental forecasts never feed the recommended set.</p>
+    ${rows}
+    <details class="info"><summary>Evidence, timing and historical checks</summary>
+    <p class="note">The first 40 draws warm up each replay. Rules use the most or least frequent numbers in 30 draws, weekday frequency, full frequency, pairs with the previous draw over 100 draws, the previous set, or five numbers above 31. Ties use a date-based seed. Replay p-values cover 28 comparisons and are exploratory.</p>
+    <p class="note">Fantasy 5 cold numbers matched 123 times vs 96.2 expected in 150 recent replays through Dec 15, 2026. The same rule on the separate <a href="https://www.lottery.net/california/fantasy-5/numbers/2025">2023–25 archive</a> scored 664 vs 676.9 in 1,056 replays.</p>
+    <p class="note">Forward evidence starts at 1×. The likelihood ratio compares fair draws to four alternatives favoring the selected numbers. A threshold of ${limit}× per rule controls repeated checks across all 28 rules at 1% under fair draws. Only the first recorded set for each date counts. <a href="data/forecast_v1.json">Forecast record</a> · <a href="https://github.com/hlash99/lotto-tracker/blob/main/scripts/research.py">Method</a></p></details>`;
+  }catch(err){box.textContent='Research results unavailable. Try refreshing later.'}
+}
+
 function drawReview(d){
   const games=[['Powerball','powerball','pb'],['SuperLotto Plus','superlotto','slp'],
                ['Mega Millions','megamillions','mm'],['Fantasy 5','fantasy5','f5']];
@@ -1492,13 +1539,16 @@ function drawReview(d){
     <h3>One pick per game</h3>
     <p class="sub">From the current recommendations, using the lowest crowd estimate when available. Less popular picks may reduce sharing. Each combination has the same chance in a fair draw.</p>
     <div class="review-grid">${cards}</div>
+    <div id="forecast-test">Loading forecast checks…</div>
     <h3>Does a number repeat in the next draw?</h3>
     <p class="sub">Each pair counts once if any of the five main numbers repeats. Special balls are tested separately. Smaller pools naturally produce more repeats. Gaps in draw numbering are skipped.</p>
     <div id="game-repeats" aria-live="polite">Comparing four games…</div>
-    <details class="info"><summary>What the broadcasts show · 3 video checks</summary>
-      <p class="sub">The close-ups show selected balls clearly. In the sampled views, moving balls could not be identified consistently inside the drums. All three sets matched the tracker. Numbers below follow broadcast order.</p>
+    <details class="info"><summary>What the broadcasts show · 4 video checks</summary>
+      <p class="sub">The close-ups show selected balls clearly. In the sampled views, moving balls could not be identified consistently inside the drums. All four sets matched the tracker. Numbers below follow broadcast order.</p>
       <p><a href="https://www.youtube.com/watch?v=YWfw5aVNdOo" target="_blank" rel="noopener">Powerball · Dec 14, 2026</a> · 2, 56, 49, 1, 55 + 11</p>
       <p><a href="https://www.youtube.com/watch?v=KtqlVAMvsVw" target="_blank" rel="noopener">Powerball · Dec 12, 2026</a> · 55, 51, 19, 33, 54 + 25</p>
+      <p><a href="https://www.youtube.com/watch?v=3SvR5W8yiTc" target="_blank" rel="noopener">Powerball · Dec 9, 2026</a> · 47, 19, 60, 46, 11 + 5</p>
+      <p class="note">Camera framing and overlays change during the draw. The video player clock and frame can lag each other. We could not verify machine IDs or measure precise extraction times.</p>
       <p><a href="https://www.youtube.com/watch?v=6w_5YNnaVXA" target="_blank" rel="noopener">Mega Millions · Dec 15, 2026</a> · 22, 60, 58, 10, 24 + 6</p>
     </details>
     <h3>Powerball · Do numbers return to the same position?</h3>
@@ -1566,6 +1616,7 @@ function wireReview({whites,dates,specials}){
 
 function wireCluster(){
   compareDraws();
+  forecastPanel();
   const wEl=document.getElementById("cl-window"), dEl=document.getElementById("cl-density");
   if(!wEl) return;
   const saved = savedParams();

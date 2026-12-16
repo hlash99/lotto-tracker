@@ -347,6 +347,14 @@ def main():
 
     hit_check.attach_results(out, prev, DATA)
 
+    # Publish and score only pre-draw forecasts. A research failure must not
+    # block official results. The dashboard labels stale snapshots.
+    try:
+        import research
+        research.refresh(DATA)
+    except Exception as e:
+        print(f"Research refresh failed: {e}", flush=True)
+
     with open(ROOT / "data.json", "w") as f:
         json.dump(out, f, indent=1)
     print(f"Wrote data.json (updated {out['updated']})")
