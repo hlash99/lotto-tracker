@@ -1435,8 +1435,8 @@ function drawReview(d){
     <h3>Powerball · Do numbers return to the same position?</h3>
     <div id="repeat-results" aria-live="polite">Loading draw order…</div>
     <details class="info"><summary>Check a drawing video</summary>
-      <p class="sub">Compare an <a href="https://www.youtube.com/@Powerballofficial" target="_blank" rel="noopener">official Powerball drawing</a> with the Texas draw order. Choose a local clip, pause when each white ball appears and mark it. The clip stays in your browser. Marks reset on reload.</p>
-      <label>Draw <select id="review-date"></select></label>
+      <p class="sub">Compare an <a href="https://www.youtube.com/@Powerballofficial/videos" target="_blank" rel="noopener">official Powerball drawing</a> with the Texas draw order. Open the recording for a linked date, or use the channel archive for other dates. To time a local clip, pause when each white ball appears and mark it. The clip stays in your browser. Marks reset on reload.</p>
+      <label>Draw <select id="review-date"></select></label> <a id="review-watch" target="_blank" rel="noopener">Watch on YouTube ↗</a>
       <div class="balls" id="review-order"></div>
       <input type="file" aria-label="Local drawing video" id="review-file" accept="video/*">
       <video id="review-clip" controls playsinline hidden></video>
@@ -1460,7 +1460,16 @@ function wireReview({whites,dates,specials}){
   const date=el('date'), clip=el('clip'), mark=el('mark'), log=el('log');
   let times=[], url;
   for(let i=dates.length-1;i>=0;i--) date.add(new Option(dates[i],i));
+  const recordings = {
+    '2026-12-14':'YWfw5aVNdOo', '2026-12-12':'KtqlVAMvsVw', '2026-12-09':'3SvR5W8yiTc',
+    '2026-12-07':'vjllnCjLW5M', '2026-12-05':'BVHhQm2iMT0', '2026-12-02':'p1JDJH2NSXA',
+    '2026-11-30':'ecsq5P7-UeU', '2026-11-28':'5t90asNwNvk', '2026-11-25':'e9rRSR1iV84',
+    '2026-11-23':'gGHMCPQXagE', '2026-11-21':'GIWQm1JtqT8', '2026-11-18':'9V05kfKwI-c'
+  };
   function reset(){
+    const id=recordings[dates[+date.value]];
+    el('watch').href=id?'https://www.youtube.com/watch?v='+id:'https://www.youtube.com/@Powerballofficial/videos';
+    el('watch').textContent=id?'Watch this draw ↗':'Browse channel ↗';
     times=[]; log.textContent=''; mark.textContent='Mark ball 1';
     mark.disabled=clip.readyState<1;
     el('order').innerHTML=ballRow(whites[+date.value],specials[+date.value],'var(--pb)',true);
