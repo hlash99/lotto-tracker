@@ -310,6 +310,14 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
     .js-reveal .panel.reveal:not(.in){opacity:1;transform:none}
   }
+
+  .review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+  #review .stat{min-width:0}
+  #review video{width:100%;max-width:720px;margin-top:12px}
+  #review input,#review select,#review button{max-width:100%;padding:7px;border-radius:8px;color:inherit;background:#182236;border:1px solid var(--line)}
+  #review button{cursor:pointer}
+  #review button:disabled{opacity:.6}
+  #review .balls{margin:12px 0}
 </style>
 </head>
 <body>
@@ -1380,6 +1388,104 @@ async function runBacktestDynamic(d, W, lo){
   paintBacktest(m, label);
 }
 
+// Adjacent drawings, conditional on the observed overlap. Each shared
+// number has a 1/5 chance of retaining its slot. Enumerate joint matches
+// within a pair because multiple matches in one permutation are dependent.
+function repeatAudit({whites,dates,specials}){
+  const factorial = [1,1,2,6,24,120];
+  const choose = (a,b)=>factorial[a]/factorial[b]/factorial[a-b];
+  let same=0, shared=0, red=0, pairs=0, mass=[1];
+  for(let i=1;i<dates.length;i++){
+    const prev = whites[i-1], curr = whites[i];
+    const days = (Date.parse(dates[i])-Date.parse(dates[i-1]))/86400000;
+    if(days<1 || days>4 || (dates[i]>'2021-08-23' && days>3)) continue;
+    pairs++;
+    red += +(specials[i]===specials[i-1]);
+    const m = curr.filter(n=>prev.includes(n)).length;
+    if(!m) continue;
+    shared+=m;
+    same+=curr.filter((n,j)=>n===prev[j]).length;
+    const next=Array(mass.length+m).fill(0);
+    for(let k=0;k<=m;k++){
+      let ways=0;
+      for(let j=0;j<=m-k;j++) ways+=(-1)**j*choose(m-k,j)*factorial[5-k-j];
+      const prob=choose(m,k)*ways/120;
+      mass.forEach((v,j)=>next[j+k]+=prob*v);
+    }
+    mass=next;
+  }
+  return {pairs,shared,same,red,p:Math.min(1,mass.slice(same).reduce((a,b)=>a+b,0))};
+}
+
+function drawReview(d){
+  const games=[['Powerball','powerball','pb'],['SuperLotto Plus','superlotto','slp'],
+               ['Mega Millions','megamillions','mm'],['Fantasy 5','fantasy5','f5']];
+  const cards=games.map(([name,key,color])=>{
+    const tickets=d[key]?.recommended?.tickets;
+    if(!tickets?.length) return '';
+    const t=tickets.reduce((a,b)=>(b.crowd??Infinity)<(a.crowd??Infinity)?b:a);
+    return `<div class="stat"><div class="k">${name}</div>
+      <div class="ticket">${ballRow(t.whites,t.special,'var(--'+color+')',true)}</div>
+      <div class="s">${t.crowd==null?'First screened pick':'Estimated crowd vs. average '+Math.round(100*(t.crowd-1))+'%'}</div></div>`;
+  }).join('');
+  return `<div id="review">
+    <h3>One pick per game</h3>
+    <p class="sub">From the current recommendations, using the lowest crowd estimate when available. Less popular picks may reduce sharing. Each combination has the same chance in a fair draw.</p>
+    <div class="review-grid">${cards}</div>
+    <h3>Powerball · Do numbers return to the same position?</h3>
+    <div id="repeat-results" aria-live="polite">Loading draw order…</div>
+    <details class="info"><summary>Check a drawing video</summary>
+      <p class="sub">Compare an <a href="https://www.youtube.com/@Powerballofficial" target="_blank" rel="noopener">official Powerball drawing</a> with the Texas draw order. Choose a local clip, pause when each white ball appears and mark it. The clip stays in your browser. Marks reset on reload.</p>
+      <label>Draw <select id="review-date"></select></label>
+      <div class="balls" id="review-order"></div>
+      <input type="file" aria-label="Local drawing video" id="review-file" accept="video/*">
+      <video id="review-clip" controls playsinline hidden></video>
+      <div class="ticket"><button type="button" id="review-mark" disabled>Mark ball 1</button>
+      <button type="button" id="review-reset">Reset marks</button></div>
+      <div class="note" id="review-log" aria-live="polite"></div>
+    </details></div>`;
+}
+
+function wireReview({whites,dates,specials}){
+  const el=id=>document.getElementById('review-'+id);
+  const results=document.getElementById('repeat-results');
+  if(!results || results.dataset.ready) return;
+  if(dates.length<2) { results.textContent='Draw order unavailable.'; return; }
+  const {same,shared,pairs,red,p}=repeatAudit({whites,dates,specials});
+  results.innerHTML=`<p class="sub">Texas Lottery draw order · ${dates[0]} to ${dates.at(-1)} · ${pairs.toLocaleString()} consecutive pairs. No video measurements are used in these picks.</p>
+    <div class="review-grid">${[['White repeats',shared,pairs*25/69],['Same position',same,shared/5],['Red repeats',red,pairs/26]].map(([name,v,e])=>
+    `<div class="stat"><div class="k">${name}</div><div class="v">${v}</div><div class="s">${e.toFixed(1)} expected</div></div>`).join('')}</div>
+    <p class="note">Given the ${shared} white repeats, random ordering would put at least ${same} in the same position in ${(100*p).toFixed(2)}% of trials. This exploratory test checks extraction order. Ticket order does not affect prizes.</p>`;
+  results.dataset.ready='1';
+  const date=el('date'), clip=el('clip'), mark=el('mark'), log=el('log');
+  let times=[], url;
+  for(let i=dates.length-1;i>=0;i--) date.add(new Option(dates[i],i));
+  function reset(){
+    times=[]; log.textContent=''; mark.textContent='Mark ball 1';
+    mark.disabled=clip.readyState<1;
+    el('order').innerHTML=ballRow(whites[+date.value],specials[+date.value],'var(--pb)',true);
+  }
+  date.onchange=el('reset').onclick=reset;
+  reset();
+  el('file').onchange=e=>{
+    const file=e.target.files[0];
+    if(!file) return;
+    if(url) URL.revokeObjectURL(url);
+    url=URL.createObjectURL(file);
+    clip.hidden=false; clip.src=url; reset(); mark.disabled=true;
+  };
+  clip.onloadedmetadata=()=>{mark.disabled=false};
+  clip.onerror=()=>{mark.disabled=true; log.textContent='Cannot play this clip. Try a browser-compatible MP4 or WebM.'};
+  mark.onclick=()=>{
+    clip.pause();
+    if(clip.currentTime<=times.at(-1)){log.textContent='Advance past the previous mark at '+times.at(-1).toFixed(2)+' s.';return}
+    times.push(clip.currentTime);
+    log.textContent=times.map((t,i)=>'#'+whites[+date.value][i]+' at '+t.toFixed(2)+' s'+(i?' (+'+(t-times[i-1]).toFixed(2)+' s)':'')).join(' · ');
+    mark.disabled=times.length===5;
+    mark.textContent=mark.disabled?'Five balls marked':'Mark ball '+(times.length+1);
+  };
+}
+
 function wireCluster(){
   const wEl=document.getElementById("cl-window"), dEl=document.getElementById("cl-density");
   if(!wEl) return;
@@ -1394,6 +1500,7 @@ function wireCluster(){
     status.textContent="Computing…";
     try{
       const d=await loadDrawn();
+      try{wireReview(d)}catch(err){document.getElementById("repeat-results").textContent="Draw review unavailable."; console.warn(err)}
       const t0=performance.now();
       const res=clusterSuggest(d.whites, d.specials, W, lo, 3, 5, 26);
       renderClusterResult(res, d.whites);
@@ -1405,7 +1512,7 @@ function wireCluster(){
         `Computed in your browser — `)+`window ${W}, density ≥ ${lo}, PB ${res.pick} (cluster ${res.cluster[0]}–${res.cluster[1]})`;
       runHitCheck(d, W, lo);
       runBacktestDynamic(d, W, lo);
-    }catch(e){ status.textContent="Failed to compute: "+e; }
+    }catch(e){ const box=document.getElementById("repeat-results"); if(box && !box.dataset.ready) box.textContent="Draw history unavailable. Reload to retry."; status.textContent="Failed to compute: "+e; }
   }
   const onchange=()=>{ clearTimeout(timer); timer=setTimeout(()=>recalc(true), 350); };
   wEl.addEventListener("input", onchange);
@@ -1537,6 +1644,7 @@ fetch("data.json", {cache:"no-cache"}).then(r=>r.json()).then(d=>{
   window.__tunedDensity = d.powerball.cluster.density ?? 0.94;
   window.__serverBT = d.powerball.cluster.backtest;
   PANELS = [
+    {key:"review", title:"Draw review · one pick per game", color:"var(--accent)", wide:true, body:drawReview(d)},
     {key:"returns", title:"💵 Returns by game — cents back per $1", color:"var(--accent)", wide:true,
      body:returnsBody(d)},
     ...(d.powerball.recommended ? [{key:"rec", title:"🎟 Recommended tickets", color:"var(--accent)", wide:true,
