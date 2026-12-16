@@ -1417,6 +1417,66 @@ function repeatAudit({whites,dates,specials}){
   return {pairs,shared,same,red,p:Math.min(1,mass.slice(same).reduce((a,b)=>a+b,0))};
 }
 
+function gameRepeats(csv,N,S){
+  const start=N===69?'2015-10-07':N===70?'2025-04-08':'';
+  const rows=csv.trim().split(/\r?\n/).slice(1).map(line=>line.split(',')).filter(r=>r[0]>=start);
+  let pairs=0, hits=0, bonus=0, total=0, last;
+  for(const row of rows){
+    const offset=N===69?1:2, balls=row.slice(offset,offset+5).map(Number), sp=+row[offset+5];
+    if(new Set(balls).size!==5 || !balls.every(v=>Number.isInteger(v)&&v>=1&&v<=N) ||
+       (S && !(Number.isInteger(sp)&&sp>=1&&sp<=S))) throw Error('Invalid draw');
+    if(last){
+      const gap=(Date.parse(row[0])-Date.parse(last.date))/86400000;
+      if(!(gap>0)) throw Error('Invalid chronology');
+      if(N===69 ? gap<=(row[0]>'2021-08-23'?3:4) : +row[1]===last.id+1){
+        const count=balls.filter(v=>last.balls.includes(v)).length;
+        pairs++; hits+=+(count>0); total+=count; bonus+=+(S && sp===last.sp);
+      }
+    }
+    last={date:row[0],id:+row[1],balls,sp};
+  }
+  if(!pairs) throw Error('No consecutive draws');
+  // Under independent uniform draws the overlap probability is constant
+  // given any prior draw. Count both tails by distance from expectation.
+  function twoTail(obs,q){
+    const mass=new Float64Array(pairs+1);
+    mass[0]=1;
+    for(let n=1;n<=pairs;n++){
+      for(let k=n;k>0;k--) mass[k]=mass[k]*(1-q)+mass[k-1]*q;
+      mass[0]*=1-q;
+    }
+    let p=0;
+    for(let k=0;k<=pairs;k++) if(Math.abs(k-pairs*q)>=Math.abs(obs-pairs*q)-1e-10) p+=mass[k];
+    return Math.min(1,p);
+  }
+  let none=1;
+  for(let i=0;i<5;i++) none*=(N-5-i)/(N-i);
+  return {first:rows[0][0],last:last.date,pairs,hits,total,expected:pairs*(1-none),p:twoTail(hits,1-none),
+    special:S?{hits:bonus,expected:pairs/S,p:twoTail(bonus,1/S)}:null};
+}
+
+async function compareDraws(){
+  const target=document.getElementById('game-repeats');
+  if(!target) return;
+  const games=[["Powerball","drawn_order",69,26],["SuperLotto Plus","superlotto_results",47,27],["Mega Millions","ca_prizes_megamillions",70,24],["Fantasy 5","ca_prizes_fantasy5",39,0]];
+  const line=(label,r)=>`<div class="note">${label} · <b>${r.hits}</b> vs ${r.expected.toFixed(1)} expected · p = ${r.p.toFixed(3)}</div>`;
+  const results=await Promise.all(games.map(async ([name,file,n,s])=>{
+    try{
+      const response=await fetch('data/'+file+'.csv',{cache:'no-cache'});
+      if(!response.ok) throw Error('Missing history');
+      const r=gameRepeats(await response.text(),n,s);
+      return {html:`<div class="stat"><div class="k">${name}</div>
+        <div class="v">${(100*r.hits/r.pairs).toFixed(1)}% <small>vs ${(100*r.expected/r.pairs).toFixed(1)}% expected</small></div>
+        <div class="s">${r.first} to ${r.last} · ${r.pairs.toLocaleString()} pairs</div>
+        ${line('Main',r)}${r.special?line('Special',r.special):''}</div>`,
+        signal:Math.min(r.p,r.special?.p??1)<0.05/7};
+    }catch(err){return {html:`<div class="stat">${name} · History unavailable</div>`,missing:true}}
+  }));
+  const verdict=results.some(r=>r.signal)?'A repeat rate warrants further testing. Check it on future draws before changing picks.':
+    results.some(r=>r.missing)?'Partial results. Some histories could not be loaded.':'No repeat rate stands out after accounting for all seven comparisons.';
+  target.innerHTML=`<div class="review-grid">${results.map(r=>r.html).join('')}</div><p class="note">${verdict} Two-sided binomial tests, cutoff 0.05 ÷ 7. These results do not change the picks.</p>`;
+}
+
 function drawReview(d){
   const games=[['Powerball','powerball','pb'],['SuperLotto Plus','superlotto','slp'],
                ['Mega Millions','megamillions','mm'],['Fantasy 5','fantasy5','f5']];
@@ -1432,6 +1492,15 @@ function drawReview(d){
     <h3>One pick per game</h3>
     <p class="sub">From the current recommendations, using the lowest crowd estimate when available. Less popular picks may reduce sharing. Each combination has the same chance in a fair draw.</p>
     <div class="review-grid">${cards}</div>
+    <h3>Does a number repeat in the next draw?</h3>
+    <p class="sub">Each pair counts once if any of the five main numbers repeats. Special balls are tested separately. Smaller pools naturally produce more repeats. Gaps in draw numbering are skipped.</p>
+    <div id="game-repeats" aria-live="polite">Comparing four games…</div>
+    <details class="info"><summary>What the broadcasts show · 3 video checks</summary>
+      <p class="sub">The close-ups show selected balls clearly. In the sampled views, moving balls could not be identified consistently inside the drums. All three sets matched the tracker. Numbers below follow broadcast order.</p>
+      <p><a href="https://www.youtube.com/watch?v=YWfw5aVNdOo" target="_blank" rel="noopener">Powerball · Dec 14, 2026</a> · 2, 56, 49, 1, 55 + 11</p>
+      <p><a href="https://www.youtube.com/watch?v=KtqlVAMvsVw" target="_blank" rel="noopener">Powerball · Dec 12, 2026</a> · 55, 51, 19, 33, 54 + 25</p>
+      <p><a href="https://www.youtube.com/watch?v=6w_5YNnaVXA" target="_blank" rel="noopener">Mega Millions · Dec 15, 2026</a> · 22, 60, 58, 10, 24 + 6</p>
+    </details>
     <h3>Powerball · Do numbers return to the same position?</h3>
     <div id="repeat-results" aria-live="polite">Loading draw order…</div>
     <details class="info"><summary>Check a drawing video</summary>
@@ -1496,6 +1565,7 @@ function wireReview({whites,dates,specials}){
 }
 
 function wireCluster(){
+  compareDraws();
   const wEl=document.getElementById("cl-window"), dEl=document.getElementById("cl-density");
   if(!wEl) return;
   const saved = savedParams();
