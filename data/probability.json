@@ -13,16 +13,16 @@
  "games": {
   "fantasy5": {
    "back": {
-    "count": 3962,
-    "expected": 2539.74,
-    "gain": -0.010365,
+    "count": 3963,
+    "expected": 2540.38,
+    "gain": -0.010359,
     "halves": [
-     -0.01248,
-     -0.00825
+     -0.01254,
+     -0.00817
     ],
-    "hits": 2533,
-    "logRatio": -8.25,
-    "p": 0.563803
+    "hits": 2534,
+    "logRatio": -8.246,
+    "p": 0.560615
    },
    "bonus": 0,
    "bonusExpected": null,
@@ -31,7 +31,7 @@
    "first": "2016-02-10",
    "gains": [],
    "hits": 0,
-   "last": "2026-12-15",
+   "last": "2026-12-16",
    "latest": null,
    "live": 0,
    "special": null,
@@ -247,16 +247,16 @@
   },
   "powerball": {
    "back": {
-    "count": 1406,
-    "expected": 509.42,
-    "gain": 0.001742,
+    "count": 1407,
+    "expected": 509.78,
+    "gain": 0.00173,
     "halves": [
-     0.00371,
-     -0.00023
+     0.00491,
+     -0.00145
     ],
     "hits": 536,
-    "logRatio": 0.69,
-    "p": 0.10866
+    "logRatio": 0.673,
+    "p": 0.111931
    },
    "bonus": 0,
    "bonusExpected": 0.0,
@@ -265,20 +265,20 @@
    "first": "2016-02-24",
    "gains": [],
    "hits": 0,
-   "last": "2026-12-14",
+   "last": "2026-12-16",
    "latest": null,
    "live": 0,
    "special": {
-    "count": 1406,
-    "expected": 54.08,
-    "gain": -0.001087,
+    "count": 1407,
+    "expected": 54.12,
+    "gain": -0.001066,
     "halves": [
-     0.00209,
-     -0.00426
+     0.00203,
+     -0.00416
     ],
     "hits": 54,
-    "logRatio": -0.183,
-    "p": 0.523412
+    "logRatio": -0.179,
+    "p": 0.525533
    },
    "target": "2026-12-19",
    "ticket": {
@@ -401,16 +401,16 @@
   },
   "superlotto": {
    "back": {
-    "count": 1555,
-    "expected": 827.13,
-    "gain": -0.007099,
+    "count": 1556,
+    "expected": 827.66,
+    "gain": -0.007317,
     "halves": [
      -0.01297,
-     -0.00123
+     -0.00167
     ],
     "hits": 822,
-    "logRatio": -1.713,
-    "p": 0.584207
+    "logRatio": -1.786,
+    "p": 0.59216
    },
    "bonus": 0,
    "bonusExpected": 0.0,
@@ -419,20 +419,20 @@
    "first": "2012-01-21",
    "gains": [],
    "hits": 0,
-   "last": "2026-12-12",
+   "last": "2026-12-16",
    "latest": null,
    "live": 0,
    "special": {
-    "count": 1555,
-    "expected": 57.59,
-    "gain": -0.000243,
+    "count": 1556,
+    "expected": 57.63,
+    "gain": -0.000226,
     "halves": [
      -0.00111,
-     0.00063
+     0.00066
     ],
     "hits": 60,
-    "logRatio": -0.042,
-    "p": 0.391494
+    "logRatio": -0.039,
+    "p": 0.393418
    },
    "target": "2026-12-19",
    "ticket": {
