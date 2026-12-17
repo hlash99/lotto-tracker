@@ -869,12 +869,12 @@ function valueLine(Vb){
   if(Vb.plain) return `Top prize lately about <b>${money(Vb.top_prize)}</b> per winner, ~${Math.round(Vb.tickets_next/1000)}k tickets a draw.
       Each $1 is worth about <b>${cents(Vb.set_per_dollar)}</b> back after federal tax (match 2 counted as a free ticket). ${flag}
       <span class="note" style="display:block;margin:4px 0 0">Estimates from recent per-winner payouts, which already reflect sharing, so
-      every combination is worth the same here. ${Math.round(100*A.federal_tax)}% federal tax on prizes $${A.tax_floor}+, none below (California does not tax lottery wins).</span>`;
+      every combination is worth the same here. ${Math.round(100*A.federal_tax)}% federal tax on every prize (California does not tax lottery wins).</span>`;
   return `Next draw: about <b>${money(Vb.jackpot_next)}</b> jackpot (${money(Vb.cash_next)} cash), ~${(Vb.tickets_next/1e6).toFixed(1)}M tickets sold.
       Each $1 on this set is worth about <b>${cents(Vb.set_per_dollar)}</b> back after federal tax and jackpot splitting
       (average ticket ${cents(Vb.avg_per_dollar)}). ${flag}
       <span class="note" style="display:block;margin:4px 0 0">Estimates. Assumes the last jackpot rolled over, cash = ${Math.round(100*A.cash_ratio)}% of advertised${A.ca_share < 1 ? `, California = ${Math.round(100*A.ca_share)}% of national sales` : ""},
-      ${Math.round(100*A.federal_tax)}% federal tax on prizes $${A.tax_floor}+ (California does not tax lottery wins). Lower prizes at recent medians.</span>`;
+      ${Math.round(100*A.federal_tax)}% federal tax on every prize (California does not tax lottery wins). Lower prizes from recent prize pools, including any that have built up unclaimed.</span>`;
 }
 
 function extraTickets(R,color,tag=()=>""){

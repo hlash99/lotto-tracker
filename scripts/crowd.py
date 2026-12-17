@@ -225,7 +225,7 @@ def validate_special(obs, S, perms=2000, seed=0):
 
 def _terciles(pairs, label):
     """pairs: (crowd index, prize). -> mean prize in each third by index."""
-    pairs = sorted(p for p in pairs if p[1])
+    pairs = sorted((p for p in pairs if p[1]), key=lambda p: p[0])   # by crowding only, never by prize
     if len(pairs) < 9:
         return None
     k = len(pairs) // 3
@@ -327,9 +327,10 @@ def build_tickets(game, draws, frame_white, frame_special, crowd,
         specials = rng.sample(pool_s, min(n_tickets, len(pool_s)))
 
     def crowd_of(whites, sp):
-        # additive (conservative) estimate of other holders vs an average ticket
-        return max(0.1, 1 + float(sum(math.expm1(lw[w - 1]) for w in whites))
-                   + math.expm1(float(ls[sp - 1])))
+        # other holders vs an average ticket, treating the numbers as picked independently.
+        # A part of the model that has not passed its out-of-sample test counts as average.
+        return math.exp((float(sum(lw[w - 1] for w in whites)) if use_w else 0.0)
+                        + (float(ls[sp - 1]) if use_s else 0.0))
 
     def pick(slice_, want_disjoint):
         slice_ = list(slice_)
