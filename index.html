@@ -336,12 +336,42 @@
   .suggested-games .ticket{gap:4px}
   .suggested-games .ticket .ball{width:30px;height:30px;font-size:14px}
   .suggested-games .ticket .note{font-size:11px}
+
+  /* Draw-night masthead and game colors */
+  header{position:relative;isolation:isolate;padding:18px 22px;border-radius:22px;overflow:hidden;border:1px solid #ffffff21;
+    background:radial-gradient(ellipse at 93% 10%,#5b429678,transparent 53%),linear-gradient(112deg,#111e36ec,#281833e8 70%,#122543)}
+  header p{color:#c0cde1}
+  .orbit-art{position:absolute;right:0;top:50%;transform:translateY(-50%);height:100%;width:36%;z-index:-1}
+  @media(max-width:900px){.orbit-art{width:28%;top:28%;opacity:.65}header p{max-width:75%}}
+  @media(max-width:580px){header{padding:14px}.orbit-art{display:none}header p{max-width:none}}
+  .suggested-games>div:first-child{--game:var(--pb)}
+  .suggested-games>div:nth-child(2){--game:var(--slp)}
+  .suggested-games>div:nth-child(3){--game:var(--f5)}
+  #probability .review-grid .stat,.suggested-games>div{
+    border:1px solid color-mix(in srgb,var(--game) 36%,#263047);
+    background:radial-gradient(ellipse 115% 165px at 100% 0%,color-mix(in srgb,var(--game) 22%,transparent),transparent),linear-gradient(150deg,#19263deb,#0b1425eb);
+    box-shadow:inset 0 2px 0 color-mix(in srgb,var(--game) 78%,white),0 8px 18px #03091433}
+  .suggested-games>div{padding:12px;border-radius:14px}
+  #probability .ticket .ball{width:min(29px,14.75%);height:auto;aspect-ratio:1}
+  #probability .game-title,.suggested-games>div>h3{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;letter-spacing:-.015em;text-transform:none;color:#fff}
+  #probability .game-title::before,.suggested-games>div>h3::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 32% 24%,#fff 3%,var(--game) 43%,#0006 120%);box-shadow:0 0 13px var(--game)}
+  #probability .s,#probability .note{color:#b2c3d9}
+  #probability .ticket,.suggested-games .ticket{flex-wrap:wrap;align-items:center}
+  #probability .ticket{padding:11px 0;border-block:1px solid #ffffff15;gap:4px}
+  :is(#probability,.suggested-games) .ball:not(.sp){background:radial-gradient(circle at 36% 25%,white 5%,#f4f8ff 38%,#c5d2eb 67%,#7a8daf 92%);box-shadow:inset 0 -2px 4px #25335940,0 3px 6px #02081988}
+  :is(#probability,.suggested-games) .ball:not(.sp)::before{display:none}
+  @media(max-width:410px){.suggested-games>div{padding:9px}.suggested-games .ticket .ball{width:26px;height:26px;font-size:12px}}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
-  <header>
+  <header><svg class="orbit-art" aria-hidden="true" viewBox="0 0 380 160" fill="none">
+<defs><radialGradient id="ltPearl" cx=".32" cy=".2" r=".84"><stop stop-color="white" stop-opacity=".97"/><stop offset=".33" stop-color="white" stop-opacity=".22"/><stop offset=".6" stop-opacity="0"/><stop offset=".92" stop-color="#0c092f" stop-opacity=".62"/><stop offset="1" stop-color="white" stop-opacity=".3"/></radialGradient></defs>
+<g transform="rotate(-19 190 80)" stroke="#d1baff"><ellipse cx="190" cy="80" rx="191" ry="40" opacity=".42"/><ellipse cx="190" cy="80" rx="152" ry="67" opacity=".24"/><ellipse cx="190" cy="80" rx="217" ry="52" opacity=".15"/></g>
+<g transform="translate(77 101) rotate(-18)"><circle r="19" fill="#508cdf"/><circle r="10.260000000000002" fill="#fff"/><text fill="#141932" text-anchor="middle" y="4.56" font-weight="900" font-size="13.68">23</text><circle r="19" fill="url(#ltPearl)"/></g><g transform="translate(145 57) rotate(-15)"><circle r="28" fill="#ff596d"/><circle r="15.120000000000001" fill="#fff"/><text fill="#141932" text-anchor="middle" y="6.72" font-weight="900" font-size="20.16">7</text><circle r="28" fill="url(#ltPearl)"/></g><g transform="translate(221 91) rotate(12)"><circle r="43" fill="#8963f4"/><circle r="23.220000000000002" fill="#fff"/><text fill="#141932" text-anchor="middle" y="10.32" font-weight="900" font-size="30.959999999999997">5</text><circle r="43" fill="url(#ltPearl)"/></g><g transform="translate(301 43) rotate(22)"><circle r="23" fill="#ffbf35"/><circle r="12.420000000000002" fill="#fff"/><text fill="#141932" text-anchor="middle" y="5.52" font-weight="900" font-size="16.56">31</text><circle r="23" fill="url(#ltPearl)"/></g>
+<path fill="#ffe8b8" d="M58 32l2 8 8 2-8 2-2 8-2-8-8-2 8-2zm215 64 2 9 9 2-9 2-2 9-2-9-9-2 9-2zm-55-84 1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/></svg>
   <div class="crumb"><a href="https://hlash99.github.io/">&larr; hlash99 dashboard</a></div>
     <h1><span class="ico">🎱</span> <span class="grad">Lotto Tracker</span></h1>
     <p>Official results, server-side analysis twice daily · drag panels to reorder, ▾ to collapse</p>
@@ -1861,8 +1891,8 @@ async function showProbability(){
       const play=t.main.pick;
       const held=g.target<today;
       const detail=(m,size)=>m.pick.map(v=>v+' · '+(100*m.prob[v-1]).toFixed(2)+'%').join(' &nbsp; ')+' (fair '+(100*size/m.prob.length).toFixed(2)+'%)';
-      return `<article class="stat">
-        <div class="k" style="color:var(--ink)">${name}</div>
+      return `<article class="stat" style="--game:var(--${color})">
+        <div class="k game-title">${name}</div>
         <div class="s">${held?'Awaiting update':g.target} · trained through ${t.through}</div>
         ${held?'':`<div class="ticket">${ballRow(play,t.extra?.pick[0],'var(--'+color+')',true)}</div>`}
         <div class="k">Forward · ${g.live} draws</div>
