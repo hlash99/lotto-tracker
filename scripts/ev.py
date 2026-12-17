@@ -17,7 +17,8 @@ table per draw):
     tickets ~= S * (c0s + c1s + ... + c5s).
   - Lower-tier prizes (pari-mutuel in California): median of recent draws.
 
-Next draw's jackpot (assuming the last one rolled over) = last advertised +
+Next draw's jackpot = the game's starting jackpot if California's table shows a
+jackpot winner, otherwise (assuming it rolled over) last advertised +
 the typical rollover increase per California ticket sold x last draw's
 California tickets. Next draw's ticket count comes from a log-log fit of
 tickets on jackpot size (bigger jackpots sell more).
@@ -128,7 +129,10 @@ def value_block(prize_csv, game_key, game, tickets):
             rates.append((jc - jp) / max(ca_tickets(prev, S), 1))
     rate = float(np.median(rates[-RECENT:])) if rates else 0.0
     last = draws[-1]
-    j_next = (last["a"]["5s"] or cfg["reset"]) + rate * ca_tickets(last, S)
+    if last["c"]["5s"]:                  # won in California: the next draw starts over
+        j_next = cfg["reset"]
+    else:
+        j_next = (last["a"]["5s"] or cfg["reset"]) + rate * ca_tickets(last, S)
     j_next = round(j_next / 1e6) * 1e6
 
     def scen(jackpot, lower, crowd_ratio=1.0):
