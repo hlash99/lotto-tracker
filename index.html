@@ -331,6 +331,11 @@
   #probability details{margin-top:12px}
   #probability .mix-back{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
   @media(max-width:520px){#probability{padding:12px}#probability .stat{padding:10px}}
+  .fr-cols.suggested-games{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+  .suggested-games > div{min-width:0}
+  .suggested-games .ticket{gap:4px}
+  .suggested-games .ticket .ball{width:30px;height:30px;font-size:14px}
+  .suggested-games .ticket .note{font-size:11px}
 </style>
 </head>
 <body>
@@ -834,6 +839,11 @@ function valueLine(Vb){
       ${Math.round(100*A.federal_tax)}% federal tax on prizes $${A.tax_floor}+ (California does not tax lottery wins). Lower prizes at recent medians.</span>`;
 }
 
+function extraTickets(R,color,tag=()=>""){
+  return `${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${tag(t)}</div>`).join("")}
+    <div class="kv">${valueShort(R.value)}</div>`;
+}
+
 function extraBody(g, color, sub){
   if(!g) return `<p class="sub">${sub}</p><div class="note">Collecting California results; the next refresh fills this in.</div>`;
   if(!g.available) return `<p class="sub">${sub}</p><div class="note">${g.reason}</div>`;
@@ -860,8 +870,7 @@ function extraBody(g, color, sub){
     <h3>Latest draw · ${L.date}</h3>
     <div class="balls">${ballRow(L.whites, L.special, color)}</div>
     <h3>Recommended tickets</h3>
-    ${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${tag(t)}</div>`).join("")}
-    <div class="kv">${valueShort(R.value)}</div>
+    ${extraTickets(R,color,tag)}
     <div class="note">Track record: ${track}</div>
     <details class="info"><summary>Details &amp; assumptions</summary>
     <table style="margin-top:4px">
@@ -878,6 +887,7 @@ function extraBody(g, color, sub){
 }
 
 function recBody(d){
+  const f5=d.fantasy5?.recommended;
   return `<p class="sub">One set per game. Nothing here predicts which balls come out — every test on this page says
       that can't be done. What <i>can</i> be predicted is which numbers other players hold, and California pays every
       prize tier pari-mutuel, so less-crowded numbers win just as often and pay more when they do. Each analysis only
@@ -886,9 +896,14 @@ function recBody(d){
       applied; the cluster method's whites are used only after it beats chance out of sample. No white ball is
       repeated across a set and there is a different ${d.powerball.special_label} on each ticket — the widest coverage, so the
       best chance of winning <i>something</i> each draw. Jackpot odds are the same for every ticket either way.</p>
-    <div class="fr-cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+    <div class="fr-cols suggested-games">
       ${recGame(d.powerball, "var(--pb)", "Powerball")}
       ${recGame(d.superlotto, "var(--slp)", "SuperLotto Plus")}
+      ${f5?.tickets?.length ? `<div>
+        <h3>Fantasy 5</h3>
+        ${extraTickets(f5,"var(--f5)")}
+        <div class="note">Five numbers per ticket · No special ball</div>
+      </div>` : ""}
     </div>`;
 }
 
