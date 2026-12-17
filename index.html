@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d17">
 <title>Lotto Tracker · Powerball & SuperLotto Plus</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🎱</text></svg>'>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Official California lottery results with suggested lines and tested odds, updated twice daily.">
 <style>
   /* dark-navy palette — matches hlash99.github.io, dazzle pass (magenta + gold) */
   :root{--bg:#070d17;--surface:#101b2b;--surface2:#16273c;--line:rgba(255,255,255,.08);
@@ -300,6 +303,9 @@
     .phead{padding:14px 14px 0}
     .pbody{padding:0 14px 16px;overflow-x:auto}
     .controls input{width:96px}
+    /* returns table: ticket price and top prize are in the tiles above, so the returns fit */
+    #returns-tbl :is(th,td):is(:nth-child(3),:nth-child(4)){display:none}
+    #returns-tbl th{white-space:normal!important}
   }
   @media (max-width:380px){
     header h1{font-size:1.3rem}
@@ -378,7 +384,6 @@
     <div class="updated"><span class="pulse"></span><span id="updated">Loading…</span></div>
   </header>
 
-  <section id="probability" aria-label="Prediction scoreboard">Loading predictions…</section>
   <div class="grid" id="topgrid"></div>  <!-- suggested numbers: always first -->
 
   <section class="hero" id="hero" style="display:none">
@@ -397,6 +402,9 @@
     </div>
     <div class="kpis" id="kpis"></div>
   </section>
+
+  <!-- experimental forecasts: below the tickets and the next draw -->
+  <section id="probability" aria-label="Prediction scoreboard">Loading predictions…</section>
 
   <div class="grid" id="grid"></div>
 
@@ -648,7 +656,7 @@ function frameView(key){
   const yrs = n => (n/perYear) < 10 ? (n/perYear).toFixed(1) : Math.round(n/perYear);
   const watch = w.watchlist.map(n=>w.balls[n-1]).concat(s.watchlist.slice(0,3).map(n=>({...s.balls[n-1], sp:true})));
   const why = b => b.pixel ? `<b style="color:var(--hot)">confirmed ${b.pixel} pixel</b>`
-    : !b.stands_out ? `noise — under the family-wise bar (p ${b.fw_p})`
+    : !b.stands_out ? `<span title="Under the family-wise bar">noise · p ${b.fw_p}</span>`
     : `stands out but not in both halves`;
   const fp = (ch) => ch.persistence.fixed_pattern
     ? `<span style="color:var(--hot)">detected</span>` : "none";
@@ -823,7 +831,7 @@ function recGame(g, color, label){
   const status = `<span>Crowd <b>${crowdOn ? crowdPct(RC.crowd_mean) + " co-winners" : "off"}</b></span>`
     + `<span>Hot pixels <b>${pxOn ? "applied" : "none"}</b></span>`
     + (R.gate ? `<span>Cluster <b>${R.source === "cluster" ? "on" : "off"}</b></span>` : "")
-    + `<span>Any prize <b>${pct(C.recommended.any_prize)}</b></span>`;
+    + `<span title="Chance that at least one of the ${R.tickets.length} tickets wins something">Any prize, all ${R.tickets.length} <b>${pct(C.recommended.any_prize)}</b></span>`;
   return `<div>
     <h3>${label}</h3>
     ${R.tickets.map((t,i)=>`<div class="ticket"><span class="idx">${i+1}</span>${ballRow(t.whites, t.special, color)}${crowdTag(t)}</div>`).join("")}
@@ -845,7 +853,7 @@ function valueShort(Vb){
   const money = x => x >= 1e6 ? "$" + (x/1e6).toFixed(0) + "M" : "$" + Math.round(x).toLocaleString();
   const cents = x => (100*x).toFixed(1) + "¢";
   const rank = `<span class="${Vb.good_draw?"good":""}">${Vb.good_draw?"<b>Good draw</b> · ":""}better than <b>${Math.round(100*Vb.percentile)}%</b> of draws</span>`;
-  if(Vb.plain) return `<span>Top prize <b>${money(Vb.top_prize)}</b></span><span>$1 → <b>${cents(Vb.set_per_dollar)}</b></span>${rank}`;
+  if(Vb.plain) return `<span>Recent top prize <b>${money(Vb.top_prize)}</b></span><span>$1 → <b>${cents(Vb.set_per_dollar)}</b></span>${rank}`;
   return `<span>Jackpot <b>${money(Vb.jackpot_next)}</b></span><span>Cash <b>${money(Vb.cash_next)}</b></span><span>$1 → <b>${cents(Vb.set_per_dollar)}</b></span>${rank}`;
 }
 
@@ -1589,7 +1597,7 @@ function drawReview(d){
   const cards=games.map(([name,key,color])=>{
     const tickets=d[key]?.recommended?.tickets;
     if(!tickets?.length) return '';
-    const t=tickets.reduce((a,b)=>(b.crowd??Infinity)<(a.crowd??Infinity)?b:a);
+    const t=onePick(tickets);
     return `<div class="stat"><div class="k">${name}</div>
       <div class="ticket">${ballRow(t.whites,t.special,'var(--'+color+')',true)}</div>
       <div class="s">${t.crowd==null?'First screened pick':'Estimated crowd vs. average '+Math.round(100*(t.crowd-1))+'%'}</div></div>`;
@@ -1797,29 +1805,35 @@ function heroNext(){
   const el = document.getElementById("hero-next");
   if(!el || !RET_ROWS.length) return;
   const n = RET_ROWS.map(r => ({r, nd: nextDrawPT(r.G.days, r.G.time)})).filter(x => x.nd.t).sort((a,b) => a.nd.t - b.nd.t)[0];
-  if(n) el.innerHTML = `<b>${n.r.G.name}</b> · ${n.nd.label}`;
+  if(!n) return;
+  const G = n.r.G, g = LOTTO[G.key];
+  el.innerHTML = `<b>${G.name}</b> · ${n.nd.label}`;
+  if(HERO_KEY === G.key) return;      // the rest only changes when the next game does
+  HERO_KEY = G.key;
+  // everything in this card belongs to the one game being drawn next
+  const t = onePick(g.recommended.tickets), L = g.latest;
+  document.getElementById("hero-balls").innerHTML = ballRow(t.whites, t.special, G.color);
+  document.getElementById("hero-latest").textContent = "Suggested line · last drawn " + L.date + ": "
+    + L.whites.join(" ") + (L.special != null ? " + " + L.special : "");
+  document.getElementById("ringlbl").textContent = "back per $1";
+  countText(document.getElementById("ringval"), (100*n.r.cents).toFixed(1) + "¢");
+  requestAnimationFrame(() => { document.getElementById("ringarc").style.strokeDashoffset = (289 * (1 - Math.min(1, n.r.cents))).toFixed(1); });
 }
+// The one line to play for a game: the least crowded ticket, else the first. The hub uses the same rule.
+const onePick = tickets => tickets.reduce((a,b) => (b.crowd??Infinity) < (a.crowd??Infinity) ? b : a);
+let LOTTO = null, HERO_KEY = null;
 function renderHero(d){
   const hero = document.getElementById("hero");
   const money = x => x >= 1e6 ? "$" + (x/1e6).toFixed(0) + "M" : "$" + Math.round(x).toLocaleString();
-  const L = d.powerball && d.powerball.latest;
-  if(L){
-    document.getElementById("hero-balls").innerHTML = ballRow(L.whites, L.special, "var(--pb)");
-    document.getElementById("hero-latest").textContent = `Latest Powerball · ${L.date}`;
-  }
+  LOTTO = d; HERO_KEY = null;
   heroNext();
   const ring = document.getElementById("ring");
   if(RET_ROWS.length){
-    const best = RET_ROWS.reduce((a,b) => b.cents > a.cents ? b : a);
-    const txt = (100*best.cents).toFixed(1) + "¢";
-    document.getElementById("ringlbl").textContent = "back per $1 · " + best.G.name;
-    countText(document.getElementById("ringval"), txt);
-    requestAnimationFrame(() => { document.getElementById("ringarc").style.strokeDashoffset = (289 * (1 - Math.min(1, best.cents))).toFixed(1); });
     const k = document.getElementById("kpis");
     k.innerHTML = RET_GAMES.map(G => RET_ROWS.find(r => r.G === G)).filter(Boolean).map(r =>
       `<div class="kpi${r.good ? " good" : ""}" style="--kc:${r.G.color}"><div class="k">${r.G.name}</div>`+
       `<div class="v" data-final="${money(r.prize)}">${money(r.prize)}</div>`+
-      `<div class="s">${r.good ? "Good draw · " : ""}${(100*r.cents).toFixed(1)}¢ back per $1</div></div>`).join("");
+      `<div class="s">${r.good ? "Good draw · " : ""}${r.V.plain ? "recent top prize · " : ""}${(100*r.cents).toFixed(1)}¢ back per $1</div></div>`).join("");
     k.querySelectorAll(".v").forEach(v => countText(v, v.dataset.final));
   } else { ring.style.display = "none"; }
   hero.style.display = "";
