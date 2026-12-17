@@ -318,6 +318,19 @@
   #review button{cursor:pointer}
   #review button:disabled{opacity:.6}
   #review .balls{margin:12px 0}
+
+  #probability{padding:18px;border:1px solid var(--line);background:var(--glass),rgba(16,27,43,.75);border-radius:20px;margin-top:20px}
+  .mix-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .mix-heading h2{font-size:1.18rem;margin:0}
+  .mix-heading span{font-size:.77rem;color:var(--ok);font-weight:700}
+  #probability .stat{min-width:0;padding:14px}
+  #probability .ticket{margin:12px 0;gap:5px;padding:0}
+  #probability .v{font-size:14px}
+  #probability .note{line-height:1.55}
+  #probability b{color:var(--ink)}
+  #probability details{margin-top:12px}
+  #probability .mix-back{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+  @media(max-width:520px){#probability{padding:12px}#probability .stat{padding:10px}}
 </style>
 </head>
 <body>
@@ -330,6 +343,7 @@
     <div class="updated"><span class="pulse"></span><span id="updated">Loading…</span></div>
   </header>
 
+  <section id="probability" aria-label="Prediction scoreboard">Loading predictions…</section>
   <div class="grid" id="topgrid"></div>  <!-- suggested numbers: always first -->
 
   <section class="hero" id="hero" style="display:none">
@@ -1519,7 +1533,7 @@ async function forecastPanel(){
     ${rows}
     <details class="info"><summary>Evidence, timing and historical checks</summary>
     <p class="note">The first 40 draws warm up each replay. Rules use the most or least frequent numbers in 30 draws, weekday frequency, full frequency, pairs with the previous draw over 100 draws, the previous set, or five numbers above 31. Ties use a date-based seed. Replay p-values cover 28 comparisons and are exploratory.</p>
-    <p class="note">Fantasy 5 cold numbers matched 123 times vs 96.2 expected in 150 recent replays through Dec 15, 2026. The same rule on the separate <a href="https://www.lottery.net/california/fantasy-5/numbers/2025">2023–25 archive</a> scored 664 vs 676.9 in 1,056 replays.</p>
+    <p class="note">Fantasy 5 cold numbers matched 123 times vs 96.2 expected in 150 recent replays through Dec 15, 2026. The same rule on the separate <a href="https://www.lottery.net/california/fantasy-5/numbers/2025">2023–25 archive</a> scored 665 vs 676.9 in 1,056 replays.</p>
     <p class="note">Forward evidence starts at 1×. The likelihood ratio compares fair draws to four alternatives favoring the selected numbers. A threshold of ${limit}× per rule controls repeated checks across all 28 rules at 1% under fair draws. Only the first recorded set for each date counts. <a href="data/forecast_v1.json">Forecast record</a> · <a href="https://github.com/hlash99/lotto-tracker/blob/main/scripts/research.py">Method</a></p></details>`;
   }catch(err){box.textContent='Research results unavailable. Try refreshing later.'}
 }
@@ -1815,6 +1829,55 @@ fetch("data.json", {cache:"no-cache"}).then(r=>r.json()).then(d=>{
 }).catch(e=>{
   document.getElementById("updated").textContent = "Failed to load data.json — " + e;
 });
+async function showProbability(){
+  const host=document.getElementById('probability');
+  try{
+    const res=await fetch('data/probability.json',{cache:'no-cache'});
+    if(!res.ok) throw Error('No forecast');
+    const {games,recent,before}=await res.json();
+    const labels={powerball:['Powerball','pb'],superlotto:['SuperLotto Plus','slp'],megamillions:['Mega Millions','mm'],fantasy5:['Fantasy 5','f5']};
+    const format=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+    const gain=v=>(v>0?'+':'')+v.toFixed(4)+'%';
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
+    const count=Object.values(games).reduce((a,g)=>a+g.live,0);
+    const signal=Object.values(games).some(g=>g.evidence>=400);
+    const cards=Object.entries(labels).map(([key,[name,color]])=>{
+      const g=games[key],b=g.back,t=g.ticket;
+      const play=t.main.pick;
+      const held=g.target<today;
+      const detail=(m,size)=>m.pick.map(v=>v+' · '+(100*m.prob[v-1]).toFixed(2)+'%').join(' &nbsp; ')+' (fair '+(100*size/m.prob.length).toFixed(2)+'%)';
+      return `<article class="stat">
+        <div class="k" style="color:var(--ink)">${name}</div>
+        <div class="s">${held?'Awaiting update':g.target} · trained through ${t.through}</div>
+        ${held?'':`<div class="ticket">${ballRow(play,t.extra?.pick[0],'var(--'+color+')',true)}</div>`}
+        <div class="k">Forward · ${g.live} draws</div>
+        <div class="v">${g.live?g.hits+' vs '+format(g.expected)+' expected':'Awaiting first result'}</div>
+        ${g.live?`<div class="s">Main score gain ${gain(g.gains[0])} · evidence ${format(g.evidence)}×</div>
+          <div class="s">Last draw ${g.latest.day} · ${g.latest.hit}/5${t.extra?(g.latest.bonus?' + bonus':' · no bonus'):''}</div>`:''}
+        <div class="mix-back"><div class="k">Replay · ${format(b.count)} draws</div>
+          <div class="note"><b>${format(b.hits)}</b> main matches vs ${format(b.expected)} expected</div>
+          <div class="s">One-sided p = ${b.p.toFixed(3)} · score gain ${gain(b.gain)}</div>
+        </div>
+        <details class="info"><summary>Model details</summary>
+          <p class="note">Replay ${g.first} to ${g.last}. Score gain by half, in time order, was ${gain(b.halves[0])} and ${gain(b.halves[1])}.</p>
+          ${held?'':`<p class="note">Estimated chance of inclusion for each selected number<br>${detail(t.main,5)}</p>`}
+          ${t.extra?`<p class="note">Special ball · ${held?'':detail(t.extra,1)}<br>Replay ${g.special.hits} vs ${format(g.special.expected)} expected. ${g.live?'Forward '+g.bonus+' vs '+format(g.bonusExpected)+' expected.':''}</p>`:''}
+        </details>
+      </article>`;
+    }).join('');
+    host.innerHTML=`<div class="mix-heading"><h2>Prediction scoreboard</h2><span>${signal?'Review signal':'Experimental'} · ${count} forward draws</span></div>
+      <p class="sub">${signal?'A main-number forecast crossed the evidence threshold. Replication is needed.':'No confirmed advantage over a fair draw.'} These test lines are frozen before drawing. Recommended tickets remain separate below.</p>
+      <div class="review-grid">${cards}</div>
+      <p class="note"><b>Fantasy 5 tie check</b> · In ${recent.tied} of 150 replays the cold rule had multiple valid picks. Averaging over ties gives ${format(recent.mean)} matches vs ${format(recent.expected)} expected. The original seed scored 123. Across ${format(before.count)} earlier replays the average was ${format(before.mean)} vs ${format(before.expected)} expected.</p>
+      <details class="info"><summary>How to read these scores</summary>
+      <p class="note">Forward scores use the first saved forecast for each date. Replay scores reconstruct history after 40 warm-up draws, using only earlier results at each step. The model blends fair odds with both directions of short and long frequency, weekday, gaps, repeats, transitions and co-occurrences. It rewards models that predicted the last result well. The five highest inclusion probabilities form the main line. The special ball is modeled independently.</p>
+      <p class="note">Score gain is the relative reduction in mean squared probability error (Brier score) versus equal odds. Positive is better. Replay p-values measure the chance of at least as many main matches for one game and are exploratory. Forward evidence starts at 1× and tests main matches separately from the 28 rules below. A 400× threshold per game limits false alarms to 1% across these four tests under independent fair draws. This is separate from the older experiment.</p>
+      <p class="note">Fantasy 5 tie check covers July 19–December 15, 2026, with earlier tests ending June 8. Random tie choices scored 123 or more in ${(100*recent.tail).toFixed(2)}% of cases conditional on those results. This measures sensitivity to tie choices, not future odds.</p>
+      <p class="note"><a href="data/mix1.json">Dated forecasts</a> · <a href="https://github.com/hlash99/lotto-tracker/blob/main/scripts/probability.py">Model code</a> · Earlier results from Lottery.net for <a href="https://www.lottery.net/california/fantasy-5/numbers/2016">Fantasy 5</a> and <a href="https://www.lottery.net/mega-millions/numbers/2025">Mega Millions</a>. California records take precedence where available.</p></details>`;
+  }catch(e){host.textContent='Prediction scoreboard unavailable. Reload to retry.'}
+}
+showProbability();
+
 </script>
 </body>
 </html>

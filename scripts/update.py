@@ -355,6 +355,12 @@ def main():
     except Exception as e:
         print(f"Research refresh failed: {e}", flush=True)
 
+    try:
+        import probability
+        probability.refresh(DATA)
+    except Exception as e:
+        print(f"Probability scoring failed: {e}", flush=True)
+
     with open(ROOT / "data.json", "w") as f:
         json.dump(out, f, indent=1)
     print(f"Wrote data.json (updated {out['updated']})")
