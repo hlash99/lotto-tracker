@@ -1,19 +1,19 @@
 {
  "games": {
   "fantasy5": {
-   "back": 156,
-   "expected": 100.0,
-   "live": 6,
-   "liveExpected": 3.85,
+   "back": 157,
+   "expected": 100.64,
+   "live": 7,
+   "liveExpected": 4.49,
    "models": [
     {
      "adjusted": 1.0,
-     "back": 103,
-     "e": 0.816178,
-     "hits": 4,
+     "back": 104,
+     "e": 0.877228,
+     "hits": 5,
      "pick": [
+      2,
       5,
-      9,
       13,
       28,
       31
@@ -21,14 +21,14 @@
      "rule": "Recent 30"
     },
     {
-     "adjusted": 0.094663,
+     "adjusted": 0.118999,
      "back": 125,
-     "e": 0.481257,
+     "e": 0.409134,
      "hits": 2,
      "pick": [
-      10,
       11,
       12,
+      23,
       30,
       35
      ],
@@ -37,13 +37,13 @@
     {
      "adjusted": 1.0,
      "back": 101,
-     "e": 1.62645,
+     "e": 1.217209,
      "hits": 6,
      "pick": [
-      5,
-      11,
-      19,
-      32,
+      2,
+      4,
+      23,
+      37,
       38
      ],
      "rule": "Same weekday"
@@ -51,11 +51,11 @@
     {
      "adjusted": 1.0,
      "back": 85,
-     "e": 0.481257,
+     "e": 0.409134,
      "hits": 2,
      "pick": [
+      2,
       9,
-      11,
       13,
       27,
       28
@@ -64,28 +64,28 @@
     },
     {
      "adjusted": 1.0,
-     "back": 107,
-     "e": 2.470569,
-     "hits": 7,
+     "back": 108,
+     "e": 2.703997,
+     "hits": 8,
      "pick": [
+      2,
       9,
       17,
-      26,
-      37,
-      39
+      25,
+      28
      ],
      "rule": "Recent pairs"
     },
     {
      "adjusted": 1.0,
-     "back": 111,
-     "e": 1.125725,
-     "hits": 5,
+     "back": 113,
+     "e": 1.769528,
+     "hits": 7,
      "pick": [
-      1,
       2,
-      17,
-      28,
+      25,
+      29,
+      31,
       39
      ],
      "rule": "Previous draw"
@@ -93,178 +93,178 @@
     {
      "adjusted": 1.0,
      "back": 90,
-     "e": 0.481257,
+     "e": 0.409134,
      "hits": 2,
      "pick": [
+      32,
       33,
       34,
-      35,
       36,
-      37
+      39
      ],
      "rule": "Avoid birthdays"
     }
    ],
-   "next": "2026-12-22",
+   "next": "2026-12-23",
    "payout": {
-    "base": 387.59,
+    "base": 388.06,
     "cap": 3,
-    "cents": 0.5899,
-    "draws": 196,
+    "cents": 0.5829,
+    "draws": 197,
     "first": "2026-06-09",
     "forward": {
-     "delta": 15.58,
-     "n": 6
+     "delta": 18.4,
+     "n": 7
     },
     "halves": [
-     17.33,
-     18.11
+     17.83,
+     16.0
     ],
     "interval": [
-     9.27,
-     30.36
+     9.15,
+     30.12
     ],
-    "last": "2026-12-21",
-    "screen": 407.57
+    "last": "2026-12-22",
+    "screen": 407.8
    },
    "screened": [
-    11,
-    12,
-    18,
-    35,
+    1,
+    13,
+    27,
+    33,
     37
    ],
-   "through": "2026-12-21"
+   "through": "2026-12-22"
   },
   "megamillions": {
-   "back": 70,
-   "expected": 25.0,
-   "live": 1,
-   "liveExpected": 0.36,
+   "back": 71,
+   "expected": 25.36,
+   "live": 2,
+   "liveExpected": 0.71,
    "models": [
     {
      "adjusted": 1.0,
      "back": 31,
-     "e": 0.858994,
+     "e": 0.746826,
      "hits": 0,
      "pick": [
       10,
+      32,
       33,
-      49,
-      58,
+      48,
       68
      ],
      "rule": "Recent 30"
     },
     {
      "adjusted": 1.0,
-     "back": 28,
-     "e": 1.223998,
-     "hits": 1,
+     "back": 29,
+     "e": 1.5171,
+     "hits": 2,
      "pick": [
       1,
-      20,
       39,
       47,
-      59
+      59,
+      69
      ],
      "rule": "Cold 30"
     },
     {
      "adjusted": 1.0,
      "back": 19,
-     "e": 0.858994,
+     "e": 0.746826,
      "hits": 0,
      "pick": [
-      26,
-      30,
-      38,
-      43,
-      66
+      33,
+      34,
+      42,
+      49,
+      55
      ],
      "rule": "Same weekday"
     },
     {
      "adjusted": 1.0,
      "back": 19,
-     "e": 0.858994,
+     "e": 0.746826,
      "hits": 0,
      "pick": [
+      17,
       30,
+      42,
       48,
-      49,
-      63,
-      68
+      49
      ],
      "rule": "Long run"
     },
     {
      "adjusted": 1.0,
-     "back": 25,
-     "e": 1.223998,
-     "hits": 1,
+     "back": 26,
+     "e": 1.5171,
+     "hits": 2,
      "pick": [
-      48,
-      50,
-      51,
-      55,
-      70
+      13,
+      17,
+      20,
+      32,
+      50
      ],
      "rule": "Recent pairs"
     },
     {
      "adjusted": 1.0,
-     "back": 25,
-     "e": 0.858994,
-     "hits": 0,
+     "back": 27,
+     "e": 1.5171,
+     "hits": 2,
      "pick": [
+      13,
       17,
-      48,
-      50,
-      55,
-      70
+      20,
+      32,
+      50
      ],
      "rule": "Previous draw"
     },
     {
      "adjusted": 1.0,
      "back": 23,
-     "e": 0.858994,
+     "e": 0.746826,
      "hits": 0,
      "pick": [
-      34,
-      43,
-      48,
-      59,
-      65
+      32,
+      53,
+      60,
+      62,
+      67
      ],
      "rule": "Avoid birthdays"
     }
    ],
-   "next": "2026-12-22",
+   "next": "2026-12-25",
    "payout": {
-    "base": 541.21,
+    "base": 542.62,
     "cap": 2,
-    "cents": 0.0368,
-    "draws": 110,
+    "cents": 0.0349,
+    "draws": 111,
     "first": "2025-12-02",
     "forward": {
-     "delta": 0.0,
-     "n": 1
+     "delta": -21.84,
+     "n": 2
     },
     "halves": [
-     9.19,
-     21.16
+     10.39,
+     18.82
     ],
     "interval": [
-     -1.85,
-     32.11
+     -1.95,
+     30.54
     ],
-    "last": "2026-12-18",
-    "screen": 555.51
+    "last": "2026-12-22",
+    "screen": 556.17
    },
    "screened": null,
-   "through": "2026-12-18"
+   "through": "2026-12-22"
   },
   "powerball": {
    "back": 1409,
