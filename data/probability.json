@@ -13,36 +13,36 @@
  "games": {
   "fantasy5": {
    "back": {
-    "count": 3972,
-    "expected": 2546.15,
-    "gain": -0.010116,
+    "count": 3973,
+    "expected": 2546.79,
+    "gain": -0.010165,
     "halves": [
-     -0.01261,
-     -0.00762
+     -0.01255,
+     -0.00777
     ],
-    "hits": 2545,
-    "logRatio": -8.05,
-    "p": 0.513934
+    "hits": 2546,
+    "logRatio": -8.093,
+    "p": 0.51072
    },
    "bonus": 0,
    "bonusExpected": null,
-   "evidence": 3.246481,
-   "expected": 5.77,
+   "evidence": 3.561144,
+   "expected": 6.41,
    "first": "2016-02-10",
    "gains": [
-    0.06979
+    0.04244
    ],
-   "hits": 10,
-   "last": "2026-12-25",
+   "hits": 11,
+   "last": "2026-12-26",
    "latest": {
     "bonus": 0,
-    "day": "2026-12-25",
+    "day": "2026-12-26",
     "gain": [
-     0.0015618823056087194
+     -0.002037593654339087
     ],
-    "hit": 0
+    "hit": 1
    },
-   "live": 9,
+   "live": 10,
    "special": null,
    "target": "2026-12-27",
    "ticket": {
