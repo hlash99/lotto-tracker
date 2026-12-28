@@ -1,58 +1,58 @@
 {
  "games": {
   "fantasy5": {
-   "back": 161,
-   "expected": 103.21,
-   "live": 11,
-   "liveExpected": 7.05,
+   "back": 162,
+   "expected": 103.85,
+   "live": 12,
+   "liveExpected": 7.69,
    "models": [
     {
      "adjusted": 1.0,
-     "back": 105,
-     "e": 0.519011,
-     "hits": 6,
+     "back": 107,
+     "e": 0.706089,
+     "hits": 8,
      "pick": [
       3,
       5,
-      9,
+      7,
       13,
       28
      ],
      "rule": "Recent 30"
     },
     {
-     "adjusted": 0.059756,
+     "adjusted": 0.075676,
      "back": 130,
-     "e": 0.660937,
+     "e": 0.551933,
      "hits": 7,
      "pick": [
       11,
       12,
-      30,
-      34,
-      35
+      16,
+      27,
+      34
      ],
      "rule": "Cold 30"
     },
     {
      "adjusted": 1.0,
      "back": 102,
-     "e": 0.660937,
+     "e": 0.551933,
      "hits": 7,
      "pick": [
-      19,
-      23,
-      27,
+      9,
+      14,
+      16,
       28,
-      31
+      37
      ],
      "rule": "Same weekday"
     },
     {
      "adjusted": 1.0,
-     "back": 86,
-     "e": 0.286463,
-     "hits": 3,
+     "back": 87,
+     "e": 0.301487,
+     "hits": 4,
      "pick": [
       9,
       13,
@@ -64,77 +64,77 @@
     },
     {
      "adjusted": 1.0,
-     "back": 109,
-     "e": 1.679353,
-     "hits": 10,
+     "back": 110,
+     "e": 1.824173,
+     "hits": 11,
      "pick": [
-      9,
+      10,
       13,
       15,
       18,
-      25
+      31
      ],
      "rule": "Recent pairs"
     },
     {
      "adjusted": 1.0,
-     "back": 117,
-     "e": 1.679353,
-     "hits": 10,
+     "back": 118,
+     "e": 1.824173,
+     "hits": 11,
      "pick": [
       3,
-      10,
-      22,
-      28,
-      36
+      7,
+      13,
+      14,
+      37
      ],
      "rule": "Previous draw"
     },
     {
      "adjusted": 1.0,
-     "back": 94,
-     "e": 0.519011,
-     "hits": 6,
+     "back": 95,
+     "e": 0.551933,
+     "hits": 7,
      "pick": [
       32,
-      36,
-      37,
+      33,
+      34,
       38,
       39
      ],
      "rule": "Avoid birthdays"
     }
    ],
-   "next": "2026-12-27",
+   "next": "2026-12-28",
    "payout": {
-    "base": 388.68,
+    "base": 388.41,
     "cap": 3,
-    "cents": 0.5649,
-    "draws": 201,
+    "cents": 0.5662,
+    "draws": 202,
     "first": "2026-06-09",
     "forward": {
-     "delta": 7.48,
-     "n": 11
+     "delta": 7.37,
+     "n": 12
     },
     "halves": [
      18.48,
-     14.45
+     14.44
     ],
     "interval": [
-     8.75,
-     29.49
+     8.6,
+     29.45
     ],
-    "last": "2026-12-26",
-    "screen": 407.81
+    "last": "2026-12-27",
+    "screen": 407.58
    },
    "screened": [
-    13,
-    23,
+    4,
+    15,
     26,
-    35,
-    37
+    32,
+    36
    ],
-   "through": "2026-12-26"
+   "through": "2026-12-27"
   },
   "megamillions": {
    "back": 72,
