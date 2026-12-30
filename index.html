@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/duo.js"></script>
 <meta name="theme-color" content="#070d17">
 <title>Lotto Tracker · Powerball & SuperLotto Plus</title>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🎱</text></svg>'>
@@ -368,6 +369,12 @@
   :is(#probability,.suggested-games) .ball:not(.sp){background:radial-gradient(circle at 36% 25%,white 5%,#f4f8ff 38%,#c5d2eb 67%,#7a8daf 92%);box-shadow:inset 0 -2px 4px #25335940,0 3px 6px #02081988}
   :is(#probability,.suggested-games) .ball:not(.sp)::before{display:none}
   @media(max-width:410px){.suggested-games>div{padding:9px}.suggested-games .ticket .ball{width:26px;height:26px;font-size:12px}}
+  /* ---- foldables and small phones ---- */
+  .kpi .k,.stat .k,.mix-back .k,.pp .lbl,.sensor .px{font-size:11px}
+  .grid th{font-size:11px}
+  .dev text{font-size:11px}
+  .ring .mid > span{font-size:.62rem;letter-spacing:.03em}
+  @media (pointer:coarse){.seg button{min-height:38px}details.info summary{min-height:36px;box-sizing:border-box}details.raw summary{padding:9px 0}}
 </style>
 </head>
 <body>
@@ -624,7 +631,7 @@ function sensorGrid(ch, cols, sp){
 }
 
 function devChart(ch, color){
-  const N = ch.balls.length, W = 720, H = 170, padL = 30, padR = 6, padT = 8, padB = 18;
+  const N = ch.balls.length, W = innerWidth < 600 ? 340 : innerWidth < 760 || innerWidth > 860 && innerWidth < 1100 ? 500 : 720, H = 170, padL = 30, padR = 6, padT = 8, padB = 18;
   const iw = W-padL-padR, ih = H-padT-padB;
   const lim = Math.max(ch.z_crit*1.15, ...ch.balls.map(b=>Math.abs(b.z)*1.05)) * ch.sd;
   const y = v => padT + ih/2 - (v/lim)*(ih/2);
@@ -645,7 +652,7 @@ function devChart(ch, color){
     svg += `<rect class="${cls}" style="transition-delay:${(i*9)}ms" x="${x.toFixed(1)}" y="${Math.min(y(dv),y(0)).toFixed(1)}" width="${w.toFixed(1)}"
       height="${Math.max(1,Math.abs(y(dv)-y(0))).toFixed(1)}" rx="1" fill="${fill}">
       <title>Ball ${b.n}: ${b.count}× (${dv>=0?"+":""}${dv.toFixed(1)} vs expected ${ch.expected}, z ${sgn(b.z)})</title></rect>`;
-    if(b.n===1 || b.n%10===0) svg += `<text x="${(x+w/2).toFixed(1)}" y="${H-4}" text-anchor="middle">${b.n}</text>`;
+    if(b.n===1 || b.n%(W<600&&N>40?20:10)===0) svg += `<text x="${(x+w/2).toFixed(1)}" y="${H-4}" text-anchor="middle">${b.n}</text>`;
   });
   return svg + `</svg>`;
 }
@@ -964,6 +971,8 @@ function wireFrame(){
     seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.g===k));
     document.getElementById("fr-view").innerHTML = frameView(k); foldIntros(document.getElementById("fr-view"));
   };
+  /* folding or unfolding redraws the charts for the new width */
+  for(const q of ["(max-width:599px)","(max-width:759px)","(max-width:860px)","(max-width:1099px)"]) matchMedia(q).addEventListener("change",()=>{const on=seg.querySelector("button.on");if(on)show(on.dataset.g);});
   seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     show(b.dataset.g);
     try{ localStorage.setItem(FRAME_KEY, b.dataset.g); }catch(e){}
